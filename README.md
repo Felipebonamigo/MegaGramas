@@ -64,10 +64,9 @@ build/partes/home.html              corpo da home
 build/verifica.js                   verificação automatizada
 ```
 
-**Atenção ao acrescentar uma linha ou página:** `deploy/publicar.sh` e
-`build/empacota.sh` listam as pastas publicadas uma a uma (de propósito: só
-vai ao ar o que está na lista). Página nova que não entra nessa lista é gerada,
-commitada e não aparece no site.
+**Páginas publicadas:** `deploy/publicar.sh` e `build/empacota.sh` publicam as
+pastas listadas no `sitemap.xml` que o build gera. Página nova entra no ar sem
+mexer no deploy; página que sai do sitemap deixa de ser publicada.
 
 O site não faz **nenhuma requisição a terceiros**. As fontes são
 auto-hospedadas em `assets/fontes/` (102 KB, Archivo e Karla em versão

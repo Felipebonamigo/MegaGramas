@@ -21,8 +21,7 @@ rm -f "$SAIDA"
 zip -rq "$SAIDA" \
   index.html 404.html og.png robots.txt sitemap.xml \
   assets \
-  calculadora mega-economica-10mm mega-decor-12mm mega-plus-12mm mega-plus-mais-20mm mega-natural-garden-20mm mega-natural-garden-mais-32mm mega-color-12mm \
-  projetos perguntas-frequentes politica-de-privacidade \
+  $(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed -E 's#<loc>https?://[^/]+/##; s#/?</loc>##' | grep -v '^$') \
   -x '*.DS_Store'
 
 echo "$SAIDA: $(du -h "$SAIDA" | cut -f1), $(unzip -l "$SAIDA" | tail -1 | awk '{print $2}') arquivos"
