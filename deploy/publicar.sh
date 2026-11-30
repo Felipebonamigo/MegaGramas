@@ -42,22 +42,24 @@ echo "==> Regerando as páginas"
 python3 build/build.py > /dev/null
 
 echo "==> Sincronizando para $DESTINO"
+# As pastas publicadas saem do sitemap que o build acabou de gerar, e não de
+# uma lista escrita à mão aqui: em nov/2026 a lista fixa ficou para trás
+# quando o catálogo mudou, e as páginas novas foram geradas e não publicadas.
+PASTAS=()
+while read -r pasta; do
+  [ -f "$REPO/$pasta/index.html" ] && PASTAS+=(--include="$pasta/***")
+done < <(grep -o '<loc>[^<]*</loc>' "$REPO/sitemap.xml" | sed -E 's#<loc>https?://[^/]+/##; s#/?</loc>##' | grep -v '^$')
+if [ "${#PASTAS[@]}" -eq 0 ]; then
+  echo "    nenhuma página encontrada no sitemap.xml — abortando sem apagar nada" >&2
+  exit 1
+fi
+echo "    ${#PASTAS[@]} pastas de página"
 mkdir -p "$DESTINO"
 rsync -a --delete \
   --include='index.html' --include='404.html' --include='og.png' \
   --include='robots.txt' --include='sitemap.xml' \
   --include='assets/***' \
-  --include='calculadora/***' \
-  --include='mega-economica-10mm/***' \
-  --include='mega-decor-12mm/***' \
-  --include='mega-plus-12mm/***' \
-  --include='mega-plus-mais-20mm/***' \
-  --include='mega-natural-garden-20mm/***' \
-  --include='mega-natural-garden-mais-32mm/***' \
-  --include='mega-color-12mm/***' \
-  --include='projetos/***' \
-  --include='perguntas-frequentes/***' \
-  --include='politica-de-privacidade/***' \
+  "${PASTAS[@]}" \
   --exclude='*' \
   "$REPO"/ "$DESTINO"/
 
