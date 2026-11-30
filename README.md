@@ -28,7 +28,14 @@ As 13 seções do briefing, na ordem:
 | 12 | FAQ | 8 perguntas na home, 16 na página própria |
 | 13 | CTA final | + botão flutuante de WhatsApp |
 
-Também incluso: tema claro e escuro automático, layout responsivo até 390 px,
+O desenho segue a prévia visual aprovada pelo cliente (zip "Site Contínuo",
+nov/2026), bloco a bloco, mas em HTML e CSS: nenhuma seção é imagem. As fotos
+ilustrativas dos passos, das formas de atendimento, do caminhão e do celular
+do CTA são recortes dessa prévia, sem texto sobreposto (`assets/fotos/passo-*`,
+`atend-*`, `caminhao`, `cta-celular`, `grama-deco`). Os ícones são desenhados em
+`build/icones.py`. O site tem só tema claro, como a referência.
+
+Também incluso: layout responsivo até 390 px,
 `LocalBusiness` e `FAQPage` em JSON-LD, Open Graph, favicon em SVG inline e
 `canonical` apontando para `https://megagramas.com.br/`.
 
@@ -164,7 +171,7 @@ npm run serve &
 npm run verifica
 ```
 
-Abre as 13 páginas em tema claro e escuro, a 390 px de largura, e reprova se
+Abre as 13 páginas com o navegador em tema claro e escuro (o site é só claro), a 390 px de largura, e reprova se
 encontrar: erro de JavaScript, link interno quebrado, rolagem horizontal,
 requisição a terceiros, `H1` duplicado, `title`/`description`/`canonical`
 faltando, JSON-LD inválido ou violação de WCAG 2.1 AA (via axe-core). Também

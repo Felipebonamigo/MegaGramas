@@ -13,12 +13,11 @@ import json, os, re, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, AQUI)
+from icones import icone
 from dados import (SITE, MARCA, SLOGAN, ANOS, NAV, GRUPOS_FAQ, PERGUNTAS, MODELOS,
                    APLICACOES_HOME, APLICACOES_TEXTO, PRAZOS, PRECO_MINIMO, RAZAO_SOCIAL, NOME_FANTASIA, ANTES_DEPOIS,
                    CNPJ, EMAIL, WHATSAPP_EXIBIDO, COLAS, DEPOIMENTOS, NUMERO_CLIENTES, INSTITUCIONAL)
 
-HOME_CORPO = open(os.path.join(AQUI, 'partes', 'home.html'), encoding='utf-8').read()
-BLOCO_CALC = re.search(r'<!--CALC:INICIO-->(.*?)<!--CALC:FIM-->', HOME_CORPO, re.S).group(1)
 
 ZAP_SVG = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
   '<path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2.05 22l5.3-1.38a9.87 9.87 0 0 0 4.69 1.19h.01'
@@ -28,32 +27,34 @@ ZAP_SVG = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" 
   '.16.29.73 1.2 1.56 1.94 1.07.96 1.98 1.25 2.26 1.39.28.14.45.12.61-.07.17-.19.71-.83.9-1.11.19-.29.38-.24.64-.14.26.09'
   '1.66.78 1.95.93.28.14.47.21.54.33.07.12.07.69-.17 1.37Z"/></svg>')
 
+# O corpo da home: ícones {{ICON:nome}} e o {{ZAP}} resolvidos já na leitura,
+# para que o bloco da calculadora, reaproveitado em outras páginas, saia pronto.
+HOME_CORPO = open(os.path.join(AQUI, 'partes', 'home.html'), encoding='utf-8').read()
+HOME_CORPO = re.sub(r'\{\{ICON:([a-z-]+)\}\}', lambda m: icone(m.group(1)), HOME_CORPO)
+HOME_CORPO = HOME_CORPO.replace('{{ZAP}}', ZAP_SVG)
+BLOCO_CALC = re.search(r'<!--CALC:INICIO-->(.*?)<!--CALC:FIM-->', HOME_CORPO, re.S).group(1)
+
+
 def logo(base, altura, classe='', por_tema=True):
-    """A folha da logo como imagem, e o nome em tipografia.
-
-    A logo do cliente traz o nome em lettering creme e verde, desenhado para
-    fundo branco. Em imagem, nenhuma das duas metades atravessa os dois fundos
-    do site: o creme some no papel claro, e o verde do "GRAMAS" dá 3,4:1 no
-    cabeçalho escuro e 2,3:1 no rodapé. Reduzido a 34px, o lettering de duas
-    linhas ainda virava mancha.
-
-    Escrever o nome em Archivo resolve os três de uma vez: a cor vem dos
-    tokens do tema (pior caso 5,2:1), fica nítido em qualquer tamanho e custa
-    zero byte. A folha continua sendo o arquivo original, em duas variantes,
-    porque ela também tem uma metade clara e uma escura."""
+    """A folha da logo como imagem, e o nome em tipografia, em duas linhas como
+    na marca do cliente, com o slogan embaixo. O site tem só o tema claro (a
+    referência aprovada é clara), então a folha usa sempre a variante clara;
+    no rodapé verde-escuro, a variante escura."""
     c, d = f'{base}assets/logo/marca-claro', f'{base}assets/logo/marca-escuro'
     if por_tema:
-        fontes = (f'<source srcset="{d}.webp" media="(prefers-color-scheme: dark)" type="image/webp">'
-                  f'<source srcset="{d}.png" media="(prefers-color-scheme: dark)">'
-                  f'<source srcset="{c}.webp" type="image/webp">')
-        src = f'{c}.png'
+        fontes, src = f'<source srcset="{c}.webp" type="image/webp">', f'{c}.png'
     else:
-        fontes = f'<source srcset="{d}.webp" type="image/webp">'
-        src = f'{d}.png'
+        fontes, src = f'<source srcset="{d}.webp" type="image/webp">', f'{d}.png'
     return (f'<picture>{fontes}'
             f'<img src="{src}" alt="" width="123" height="120" style="height:{altura}">'
             f'</picture>'
-            f'<span class="marca-nome {classe}">MEGA<span>GRAMAS</span></span>')
+            f'<span class="marca-nome {classe}"><span class="l1">MEGA</span><span class="l2">GRAMAS</span>'
+            f'<span class="l3">Naturalmente mais possibilidades</span></span>')
+
+
+ONDA = ('<svg class="onda" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">'
+        '<path d="M0 62C260 30 520 30 760 52s470 34 680-6v44H0z" fill="#8FDC13"/>'
+        '<path d="M0 70C260 40 520 40 760 62s470 30 680-8v36H0z" fill="#0B4F22"/></svg>')
 
 
 # ---------------------------------------------------------------- componentes
@@ -65,7 +66,7 @@ def galeria_antes_depois(base, limite=None):
         '<figure class="par-ad">'
         + foto_real(base, par['arq'], 'Antes e depois: ' + par['titulo'].lower(),
                     'foto-1x1', 760, 760)
-        + f'<figcaption><strong>{par["titulo"]}</strong>'
+        + f'<figcaption>{icone(par.get("icone", "folha"))}<strong>{par["titulo"]}</strong>'
           f'<span>{par["desc"]}</span></figcaption></figure>'
         for par in ANTES_DEPOIS[:limite]) + '</div>'
 
@@ -86,13 +87,13 @@ def foto(legenda, titulo="Foto", classe="foto-4x3"):
 def cabecalho(base, atual):
     itens = []
     for rotulo, destino in NAV:
-        marca = ' aria-current="page"' if destino.split('#')[0] == atual else ''
+        marca = ' aria-current="page"' if ('#' not in destino and destino == atual) else ''
         itens.append(f'<a href="{base}{destino}"{marca}>{rotulo}</a>')
     return f'''<header class="topo">
   <div class="wrap">
-    <a class="marca" href="{base}index.html" aria-label="MegaGramas, página inicial">{logo(base, '40px')}</a>
-    <nav>{''.join(itens)}</nav>
-    <a class="btn btn-zap" href="#" data-zap="topo" aria-label="Solicitar orçamento pelo WhatsApp">{ZAP_SVG}<span>Orçamento</span></a>
+    <a class="marca" href="{base}index.html" aria-label="Mega Gramas, página inicial">{logo(base, '46px')}</a>
+    <nav aria-label="Principal">{''.join(itens)}</nav>
+    <a class="btn btn-zap" href="#" data-zap="topo" aria-label="Solicitar orçamento pelo WhatsApp">{ZAP_SVG}<span>Orçamentos</span></a>
   </div>
 </header>'''
 
@@ -165,7 +166,7 @@ def pagina(caminho, titulo, desc, corpo, atual, jsonlds=(), base=None, arquivo=N
 <title>{titulo} | {MARCA}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">{robots}
-<meta name="theme-color" content="#0F5C27">
+<meta name="theme-color" content="#06451F">
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/logo/icone-32.png">
 <link rel="apple-touch-icon" href="{base}assets/logo/icone-180.png">
 
@@ -184,7 +185,7 @@ def pagina(caminho, titulo, desc, corpo, atual, jsonlds=(), base=None, arquivo=N
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{base}assets/fontes/karla-variavel-400-700.woff2">
 <link rel="stylesheet" href="{base}assets/site.css">{blocos}
 <style>
-  :root{{ color-scheme: light dark; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }}
+  :root{{ color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }}
   html, body{{ margin:0; }}
   img{{ max-width:100%; }}
   [hidden]{{ display:none !important; }}
@@ -251,20 +252,22 @@ def capa_modelo(m, classe='foto-16x9'):
 
 
 def cards_modelos():
-    """Os cards da home, gerados a partir de dados.py — assim o catálogo vive
-    num lugar só e a home não pode divergir das páginas de modelo."""
+    """Os cards da home, no desenho da prévia: foto com a altura em destaque,
+    nome com a altura em verde, linha e indicação, resumo, três usos com ícone
+    e botão. Gerados de dados.py: a home não pode divergir das páginas."""
     saida = []
     for m in MODELOS:
-        chips = ''.join(f'<li>{d}</li>' for d in m['diferenciais'][:3])
+        base_nome, alt = m['nome'].rsplit(' ', 1)
+        usos = ''.join(f'<li>{icone(i)}<span>{t}</span></li>' for i, t in m['usos'])
         saida.append(
             '<article class="modelo">'
-            + capa_modelo(m)
-            + f'<div class="corpo"><p class="linha-tag">{m["linha"]}</p>'
-              f'<h3>{m["nome"]}</h3>'
-              f'<p class="indic">{m["indicacao"]}</p>'
-              f'<ul class="chips">{chips}</ul>'
-              f'<a class="btn btn-linha" href="{{{{BASE}}}}{m["slug"]}/index.html">'
-              f'Ver detalhes<span class="sr-only"> da {m["nome"]}</span></a></div></article>')
+            f'<div class="modelo-capa">{capa_modelo(m)}<span class="alt-pilula">{m["altura"].replace("mm", " mm")}</span></div>'
+            f'<div class="corpo"><h3>{base_nome} <span class="v">{alt}</span></h3>'
+            f'<p class="meta"><span class="linha-tag">{m["linha"]}</span><span class="indic">{m["indicacao"]}</span></p>'
+            f'<p class="resumo">{m["resumo"]}</p>'
+            f'<ul class="usos">{usos}</ul>'
+            f'<a class="btn btn-escuro btn-pequeno" href="{{{{BASE}}}}{m["slug"]}/index.html">'
+            f'Ver detalhes do modelo<span class="sr-only"> {m["nome"]}</span>{icone("seta")}</a></div></article>')
     nota = ('<p class="aviso-modelos">Na dúvida entre duas linhas ou alturas, peça orientação pelo '
             'WhatsApp: a diferença aparece muito mais ao vivo do que em foto. '
             'O valor de cada modelo é informado no atendimento.</p>')
@@ -274,40 +277,72 @@ def cards_modelos():
 def prova_html():
     """Credibilidade sem inventar nada: o número de clientes é real, os
     depoimentos só aparecem quando existirem em dados.DEPOIMENTOS, e até lá a
-    seção mostra a forma como a Mega Gramas atende."""
-    numeros = (f'<div class="numeros">'
-               f'<div class="numero"><div class="v">{ANOS}</div><div class="k">anos de mercado</div></div>'
-               f'<div class="numero"><div class="v">{NUMERO_CLIENTES}</div><div class="k">clientes satisfeitos</div></div>'
-               f'</div>')
+    seção mostra a forma como a Mega Gramas atende, no mesmo cartão da prévia."""
     if DEPOIMENTOS:
+        fotos = [i['foto'] for i in INSTITUCIONAL]
         cards = ''.join(
-            f'<figure class="depo-card"><blockquote>{d["texto"]}</blockquote>'
-            f'<figcaption><strong>{d["nome"]}</strong>'
-            f'<span>{d["cidade"]} · {d["projeto"]}</span></figcaption></figure>'
-            for d in DEPOIMENTOS)
-        return numeros + f'<div class="depo">{cards}</div>'
-    cards = ''.join(f'<div class="inst"><h3>{t}</h3><p>{d}</p></div>' for t, d in INSTITUCIONAL)
-    return numeros + f'<div class="institucional">{cards}</div>'
+            f'<figure class="conf-card">'
+            + foto_real('{{BASE}}', d.get('foto', fotos[n % len(fotos)]), '', 'foto-conf', 600, 760)
+            + f'<div class="conf-corpo"><span class="aspas" aria-hidden="true">&ldquo;</span>'
+              f'<blockquote>{d["texto"]}</blockquote>'
+              f'<figcaption><strong>{d["nome"]}</strong><span>{icone("pin", 16)}{d["cidade"]} · {d["projeto"]}</span></figcaption></div></figure>'
+            for n, d in enumerate(DEPOIMENTOS))
+    else:
+        cards = ''.join(
+            f'<div class="conf-card">'
+            + foto_real('{{BASE}}', i['foto'], '', 'foto-conf', 600, 760)
+            + f'<div class="conf-corpo"><span class="aspas" aria-hidden="true">&ldquo;</span>'
+              f'<h3>{i["titulo"]}</h3><p>{i["texto"]}</p></div></div>'
+            for i in INSTITUCIONAL)
+    return f'<div class="conf-cards">{cards}</div>'
 
 
 def colas_html():
-    cards = ''.join(
-        f'<div class="cola"><div class="cola-foto">'
+    fotos = ''.join(
+        f'<figure class="cola cola-{n}">'
         + foto_real('{{BASE}}', c['foto'], f'Embalagem da cola de contato {c["nome"]}', 'foto-1x1', 600, 600)
-        + f'</div><h3>{c["nome"]}</h3>'
-        f'<p class="rend"><span>Rendimento estimado</span><strong>{c["rendimento"]}</strong></p></div>'
+        + f'<figcaption>{c["nome"].replace("Quimicolla ", "")}</figcaption></figure>'
+        for n, c in enumerate(COLAS))
+    rend = ''.join(
+        f'<div class="rend-card"><span class="ico-caixa">{icone("pacote")}</span>'
+        f'<div><h3>{c["nome"]}</h3><p>Rendimento estimado: <strong>{c["rendimento"]}</strong></p></div></div>'
         for c in COLAS)
-    return f'<div class="colas">{cards}</div>'
+    return (f'<div class="colas-fotos">{fotos}</div></div>'
+            f'<div class="rend-cards">{rend}')
 
 
 def prazos_html():
-    itens = ''.join(f'<li><span class="k">{regiao}</span><span class="v">{prazo}</span></li>'
+    itens = ''.join(f'<li>{icone("pin")}<span class="k">{regiao}</span><span class="v">{prazo}</span></li>'
                     for regiao, prazo in PRAZOS)
-    return ('<div class="prazos"><h3>Prazo de entrega</h3>'
-            f'<ul>{itens}</ul>'
-            '<p class="obs">O frete é calculado conforme o destino e o tamanho do pedido. '
-            'Também vendemos pelo Mercado Livre — nesse caso valem os prazos e os valores '
-            'da plataforma.</p></div>')
+    return ('<div class="prazos">'
+            '<div class="prazos-arte">'
+            f'<p class="prazos-titulo">{icone("caminhao", 54, "ico", "1.4")}<span>Prazo de <br>entrega</span></p>'
+            + foto_real('{{BASE}}', 'caminhao', '', 'foto-caminhao', 405, 247) +
+            '</div>'
+            f'<div class="prazos-lista"><ul>{itens}</ul>'
+            f'<p class="obs">{icone("info")}<span>O frete é calculado conforme o destino e o tamanho do pedido. '
+            'Também vendemos pelo <strong>Mercado Livre</strong> — nesse caso valem os prazos e os valores '
+            'da plataforma.</span></p></div></div>')
+
+
+def faq_home(perguntas):
+    """Duas colunas de cartões, como na prévia. Continua HTML estático."""
+    def item(q):
+        return (f'<details class="faq-item"><summary><span class="faq-mais" aria-hidden="true">+</span>'
+                f'{q["p"]}</summary><div class="resp"><p>{q["r"]}</p></div></details>')
+    meio = (len(perguntas) + 1) // 2
+    col = lambda qs: '<div class="faq-coluna">' + ''.join(item(q) for q in qs) + '</div>'
+    return (f'<div class="faq-grade">{col(perguntas[:meio])}{col(perguntas[meio:])}</div>'
+            '<div class="faq-rodape"><span>Ainda ficou com alguma dúvida?</span>'
+            f'<a class="btn btn-zap" href="#" data-zap="orientacao">{ZAP_SVG}Converse com nossa equipe pelo WhatsApp</a>'
+            f'<a class="btn btn-linha" href="{{{{BASE}}}}perguntas-frequentes/index.html">Ver todas as {len(PERGUNTAS)} perguntas</a></div>')
+
+
+PASSOS_ALT = ['Pessoa fotografando o espaço com o celular', 'Amostras de grama sintética empilhadas',
+              'Orçamento aberto no notebook', 'Calendário com a data da instalação marcada',
+              'Área externa pronta com grama sintética']
+FORMAS_ALT = ['Rolo de grama sintética', 'Instalador cortando a grama sintética no acabamento',
+              'Playground de escola com grama sintética']
 
 
 def gerar_home():
@@ -315,27 +350,36 @@ def gerar_home():
     corpo = corpo.replace('{{HERO}}',
       foto_real('{{BASE}}', 'hero-jardim',
                 'Jardim residencial com grama sintética ao entardecer',
-                'foto-hero', 1400, 788))
-    cards_ap = ''.join(
-        '<div class="card-local">'
-        + foto_real('{{BASE}}', a['foto'], a['legenda'], 'foto-4x3', 760, 570)
-        + f'<h3>{a["nome"]}</h3></div>' for a in APLICACOES_HOME)
-    corpo = corpo.replace('{{APLICACOES}}',
-      f'<div class="grid-cards">{cards_ap}</div><p class="ad-legenda">{APLICACOES_TEXTO}</p>')
+                'foto-hero', 1400, 788).replace('loading="lazy"', 'loading="eager" fetchpriority="high"'))
+    paineis = ''.join(
+        f'<figure class="ap-painel">'
+        + foto_real('{{BASE}}', a['foto'], a['legenda'], 'foto-painel', 760, 570)
+        + f'<figcaption>{icone(a["icone"])}<span>{a["nome"]}</span></figcaption></figure>'
+        for a in APLICACOES_HOME)
+    corpo = corpo.replace('{{APLICACOES}}', f'<div class="ap-paineis">{paineis}</div>')
+    corpo = corpo.replace('{{APLICACOES_TEXTO}}', APLICACOES_TEXTO)
     corpo = corpo.replace('{{MODELOS}}', cards_modelos())
     corpo = corpo.replace('{{PRECO}}', PRECO_MINIMO)
     corpo = corpo.replace('{{PROVA}}', prova_html())
     corpo = corpo.replace('{{COLAS}}', colas_html())
+    corpo = corpo.replace('{{PRAZOS}}', prazos_html())
+    corpo = corpo.replace('{{ONDA}}', ONDA)
+    for n, alt in enumerate(PASSOS_ALT, 1):
+        corpo = corpo.replace(f'{{{{PASSO:{n}}}}}',
+          f'<div class="passo-foto">{foto_real("{{BASE}}", f"passo-{n}", alt, "foto-passo", 250, 226)}'
+          f'<span class="passo-n">{n:02d}</span></div>')
+    for n, alt in enumerate(FORMAS_ALT, 1):
+        corpo = corpo.replace(f'{{{{FORMA:{n}}}}}',
+          f'<div class="formato-foto">{foto_real("{{BASE}}", f"atend-{n}", alt, "foto-forma", 332, 237)}'
+          f'<span class="opcao">Opção {n}</span></div>')
+    corpo = corpo.replace('{{CTA_FOTO}}', foto_real('{{BASE}}', 'cta-celular',
+        'Celular com conversa de orçamento pelo WhatsApp sobre um gramado', 'foto-cta', 1021, 724))
     corpo = corpo.replace('{{ANTES_DEPOIS}}',
-      galeria_antes_depois('{{BASE}}', limite=3)
-      + '<p class="ad-legenda"><a class="btn btn-linha" href="{{BASE}}projetos/index.html">'
-        'Ver todos os projetos</a></p>')
-    corpo = corpo.replace('<div class="faixa-extra">', prazos_html() + '<div class="faixa-extra">')
+      galeria_antes_depois('{{BASE}}', limite=4)
+      + f'<p class="centro"><a class="btn btn-escuro" href="{{{{BASE}}}}projetos/index.html">'
+        f'Ver todos os projetos{icone("seta")}</a></p>')
     topo = [q for q in PERGUNTAS if q['top']]
-    bloco = faq_html(topo) + (
-      '<p style="margin-top:26px"><a class="btn btn-linha" href="{{BASE}}perguntas-frequentes/index.html">'
-      f'Ver todas as {len(PERGUNTAS)} perguntas</a></p>')
-    corpo = corpo.replace('{{FAQ_HOME}}', bloco)
+    corpo = corpo.replace('{{FAQ_HOME}}', faq_home(topo))
     URLS.append((pagina('', "Grama Sintética sob Medida",
       "Grama sintética para jardins, varandas, playgrounds, condomínios e empresas. Calcule a metragem certa, "
       f"receba orientação para escolher o modelo e peça seu orçamento pelo WhatsApp. {ANOS} anos de mercado, entrega para todo o Brasil.",
@@ -368,7 +412,7 @@ def gerar_calculadora():
   <div class="wrap-s">
     <div class="sec-head">
       <p class="eyebrow">Como a conta funciona</p>
-      <h2>Por que área ÷ 2 dá o número errado.</h2>
+      <h2>Por que largura × comprimento não basta.</h2>
     </div>
     <div class="prosa">
       <p>A grama é vendida por metro quadrado inteiro, com venda mínima de 1&nbsp;m², mas não vem em placas: vem em rolo de <strong>2,00 m de largura e 25 m de comprimento</strong> (50&nbsp;m² por rolo completo), cortado na metragem que você pedir. Cada metro de comprimento do rolo equivale a 2&nbsp;m² de material.</p>

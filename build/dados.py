@@ -14,8 +14,9 @@ WHATSAPP_EXIBIDO = "(51) 99969-4547"
 PRECO_MINIMO = "19,90"
 
 NAV = [
+    ("Início", "index.html"),
     ("Modelos", "index.html#modelos"),
-    ("Calculadora", "calculadora/index.html"),
+    ("Calculadora de m²", "calculadora/index.html"),
     ("Projetos", "projetos/index.html"),
     ("Dúvidas", "perguntas-frequentes/index.html"),
 ]
@@ -78,7 +79,8 @@ PERGUNTAS = [
 # foto=None => o card mostra a amostra de cor da linha.
 MODELOS = [
  dict(
-  slug="mega-economica-10mm", nome="Mega Econômica 10mm", altura="10mm",
+  slug="mega-economica-10mm", resumo="Solução prática, econômica e acessível para renovar ambientes decorativos.",
+  usos=[('loja', 'Lojas e vitrines'), ('calendario', 'Eventos'), ('tela', 'Espaços decorativos')], nome="Mega Econômica 10mm", altura="10mm",
   linha="Linha Econômica", indicacao="Ambientes internos e áreas externas cobertas",
   foto="fibra-12mm", foto_altura="12mm", cores=["#3F9A2E"],
   texto=["A Mega Econômica 10mm é uma linha de grama sintética desenvolvida para quem busca uma solução prática, econômica e acessível para renovar ambientes.",
@@ -89,7 +91,8 @@ MODELOS = [
   diferenciais=["Economia", "Praticidade", "Perfil compacto"],
   fecho="Mega Econômica 10mm — Renove seus ambientes com economia."),
  dict(
-  slug="mega-decor-12mm", nome="Mega Decor 12mm", altura="12mm",
+  slug="mega-decor-12mm", resumo="Praticidade e economia para transformar ambientes de forma simples e funcional.",
+  usos=[('casa', 'Ambientes internos'), ('sofa', 'Áreas cobertas (sacadas e varandas)'), ('tela', 'Decoração e eventos')], nome="Mega Decor 12mm", altura="12mm",
   linha="Linha Decorativa", indicacao="Ambientes internos e áreas externas cobertas",
   foto="fibra-12mm", cores=["#43A02E"],
   texto=["A Mega Decor 12mm é uma linha de grama sintética decorativa, ideal para quem deseja transformar ambientes de forma simples, prática e econômica.",
@@ -101,7 +104,8 @@ MODELOS = [
   diferenciais=["Versatilidade", "Praticidade", "Excelente custo-benefício"],
   fecho="Mega Decor 12mm — Praticidade e beleza para sua decoração."),
  dict(
-  slug="mega-plus-12mm", nome="Mega Plus 12mm", altura="12mm",
+  slug="mega-plus-12mm", resumo="Versatilidade e ótimo acabamento para diferentes espaços, incluindo áreas de lazer e bordas de piscinas.",
+  usos=[('grama', 'Jardins e quintais'), ('piscina', 'Bordas de piscinas'), ('guarda-sol', 'Áreas de lazer')], nome="Mega Plus 12mm", altura="12mm",
   linha="Linha Versátil", indicacao="Ambientes internos e externos",
   foto="fibra-12mm", cores=["#4CAA33"],
   texto=["A Mega Plus 12mm é uma linha de grama sintética que combina beleza, praticidade e versatilidade para diferentes ambientes.",
@@ -113,7 +117,8 @@ MODELOS = [
   diferenciais=["Perfil baixo", "Visual uniforme", "Versatilidade", "Acabamento diferenciado"],
   fecho="Mega Plus 12mm — Mais versatilidade para transformar seus espaços."),
  dict(
-  slug="mega-plus-mais-20mm", nome="Mega Plus+ 20mm", altura="20mm",
+  slug="mega-plus-mais-20mm", resumo="Fibras mais altas para um visual volumoso, com beleza e versatilidade.",
+  usos=[('grama', 'Jardins e quintais'), ('piscina', 'Bordas de piscinas'), ('guarda-sol', 'Áreas de lazer')], nome="Mega Plus+ 20mm", altura="20mm",
   linha="Linha Versátil", indicacao="Ambientes internos e externos",
   foto="fibra-20mm", cores=["#4CAA33"],
   texto=["A Mega Plus+ 20mm é uma linha de grama sintética que combina beleza, praticidade e versatilidade, oferecendo fibras mais altas para quem busca um visual mais volumoso e um acabamento diferenciado.",
@@ -125,7 +130,8 @@ MODELOS = [
   diferenciais=["Fibras mais altas", "Maior volume visual", "Versatilidade", "Acabamento diferenciado"],
   fecho="Mega Plus+ 20mm — Mais volume e beleza para seus ambientes."),
  dict(
-  slug="mega-natural-garden-20mm", nome="Mega Natural Garden 20mm", altura="20mm",
+  slug="mega-natural-garden-20mm", resumo="Aparência mais realista, com dois tons de verde e fibras marrons que simulam a grama natural.",
+  usos=[('grama', 'Jardins e quintais'), ('piscina', 'Bordas de piscinas'), ('folha', 'Projetos paisagísticos')], nome="Mega Natural Garden 20mm", altura="20mm",
   linha="Linha Natural", indicacao="Ambientes internos e externos",
   foto=None, cores=["#3C8F2B", "#6DBF3E", "#A98B5B"],
   texto=["A Mega Natural Garden 20mm é uma linha de grama sintética que combina beleza, sofisticação e naturalidade, proporcionando um visual realista para diferentes ambientes.",
@@ -137,7 +143,8 @@ MODELOS = [
   diferenciais=["Aparência realista", "Combinação de três tonalidades", "Volume visual", "Acabamento natural"],
   fecho="Mega Natural Garden 20mm — A beleza da natureza em cada detalhe."),
  dict(
-  slug="mega-natural-garden-mais-32mm", nome="Mega Natural Garden+ 32mm", altura="32mm",
+  slug="mega-natural-garden-mais-32mm", resumo="Mais volume, sofisticação e naturalidade, com um visual encorpado e realista.",
+  usos=[('grama', 'Jardins e quintais'), ('folha', 'Áreas de lazer'), ('arvores', 'Projetos paisagísticos')], nome="Mega Natural Garden+ 32mm", altura="32mm",
   linha="Linha Natural", indicacao="Ambientes internos e externos",
   foto="fibra-real30", cores=["#3C8F2B", "#6DBF3E", "#A98B5B"],
   texto=["A Mega Natural Garden+ 32mm é uma linha de grama sintética que combina beleza, sofisticação e naturalidade, proporcionando um visual ainda mais volumoso e realista para diferentes ambientes.",
@@ -149,7 +156,8 @@ MODELOS = [
   diferenciais=["Fibras mais altas", "Maior volume visual", "Aparência realista", "Acabamento natural"],
   fecho="Mega Natural Garden+ 32mm — Mais volume, mais naturalidade e beleza para seus espaços."),
  dict(
-  slug="mega-color-12mm", nome="Mega Color 12mm", altura="12mm",
+  slug="mega-color-12mm", resumo="Mais cores, criatividade e personalidade para ambientes modernos e diferenciados.",
+  usos=[('loja', 'Lojas e vitrines'), ('calendario', 'Eventos e cenários'), ('paleta', 'Projetos personalizados')], nome="Mega Color 12mm", altura="12mm",
   linha="Linha Colorida", indicacao="Ambientes decorativos e projetos personalizados",
   foto=None, cores=["#1F5FBF", "#1A1A1A", "#C62828"], cores_nomes="Azul, preto e vermelho",
   texto=["A Mega Color 12mm é uma linha de grama sintética desenvolvida para quem busca criatividade, estilo e personalidade na decoração de diferentes ambientes.",
@@ -186,19 +194,20 @@ DEPOIMENTOS = []
 NUMERO_CLIENTES = "+500"   # "mais de 500 clientes satisfeitos", confirmado pelo cliente
 
 INSTITUCIONAL = [
-  ("Atendimento personalizado", "Cada projeto começa pelas medidas e pelo uso do seu espaço."),
-  ("Orientação na escolha", "Ajuda para decidir a altura e a linha de grama mais adequadas."),
-  ("Cálculo da quantidade", "Auxílio para estimar quanto comprar, sem faltar nem sobrar demais."),
-  ("Qualidade dos produtos", "Linhas selecionadas para cada tipo de ambiente."),
-  ("Compromisso com o cliente", "Acompanhamos o projeto até a satisfação de quem compra."),
+  dict(foto="amb-piscina", titulo="Atendimento personalizado",
+       texto="Cada projeto começa pelas medidas e pelo uso do seu espaço, com acompanhamento até a entrega."),
+  dict(foto="amb-playground", titulo="Orientação na escolha",
+       texto="Ajuda para decidir a linha e a altura da grama e para calcular a quantidade certa, sem faltar nem sobrar demais."),
+  dict(foto="amb-jardim", titulo="Qualidade e compromisso",
+       texto="Linhas selecionadas para cada tipo de ambiente e o compromisso com a satisfação de quem compra."),
 ]
 
 # Cards de "onde utilizar": só entram os que têm foto, nomeada em assets/fotos/.
 APLICACOES_HOME = [
-  dict(nome="Jardins e residências",        foto="amb-jardim",     legenda="Jardim residencial com grama sintética"),
-  dict(nome="Áreas de lazer e piscina",     foto="amb-piscina",    legenda="Área de piscina com grama sintética"),
-  dict(nome="Playgrounds e escolas",        foto="amb-playground", legenda="Playground com grama sintética"),
-  dict(nome="Academias e áreas de treino",  foto="amb-academia",   legenda="Academia com grama sintética na área funcional"),
+  dict(nome="Jardins e Residências", icone="casa", foto="amb-jardim",     legenda="Jardim residencial com grama sintética"),
+  dict(nome="Áreas de Lazer e Piscina", icone="piscina", foto="amb-piscina",    legenda="Área de piscina com grama sintética"),
+  dict(nome="Playgrounds e Escolas", icone="brinquedo", foto="amb-playground", legenda="Playground com grama sintética"),
+  dict(nome="Academias e Áreas de Treino", icone="haltere", foto="amb-academia",   legenda="Academia com grama sintética na área funcional"),
 ]
 
 # Atendidos, mas sem foto: entram como uma linha de texto no fim da seção.
@@ -218,30 +227,30 @@ PRAZOS = [
 # marca embutidos, então o site não acrescenta rótulo nenhum — só a legenda.
 # Para somar um par novo: exportar em assets/fotos/ e acrescentar aqui.
 ANTES_DEPOIS = [
-  dict(arq="ad-patio-apartamento", titulo="Pátio de apartamento",
+  dict(arq="ad-patio-apartamento", icone="casa", titulo="Pátio de apartamento",
        desc="A pedra britada deu lugar a uma área de estar — o espaço passou a ser usado."),
-  dict(arq="ad-corredor-padel", titulo="Corredor entre quadras de padel",
+  dict(arq="ad-corredor-padel", icone="grama", titulo="Corredor entre quadras de padel",
        desc="O concreto da circulação recebeu grama. O piso de jogo é outro produto."),
-  dict(arq="ad-academia", titulo="Academia",
+  dict(arq="ad-academia", icone="haltere", titulo="Academia",
        desc="O tatame de EVA deu lugar à grama na área de treino funcional."),
-  dict(arq="ad-jardim-condominio", titulo="Jardim de condomínio",
+  dict(arq="ad-jardim-condominio", icone="folha", titulo="Jardim de condomínio",
        desc="Grama natural falhada por sombra e circulação, substituída por sintética."),
-  dict(arq="ad-corredor-escola", titulo="Corredor de escola",
+  dict(arq="ad-corredor-escola", icone="brinquedo", titulo="Corredor de escola",
        desc="Pedra portuguesa irregular substituída por grama em toda a passagem."),
-  dict(arq="ad-piscina-gramado", titulo="Piscina com gramado",
+  dict(arq="ad-piscina-gramado", icone="piscina", titulo="Piscina com gramado",
        desc="O gramado natural ao redor da piscina deu lugar à grama sintética."),
-  dict(arq="ad-piscina-deck", titulo="Deck de piscina",
+  dict(arq="ad-piscina-deck", icone="piscina", titulo="Deck de piscina",
        desc="O piso de pedra ao redor da piscina foi coberto por grama."),
-  dict(arq="ad-piscina-brita", titulo="Piscina em área estreita",
+  dict(arq="ad-piscina-brita", icone="piscina", titulo="Piscina em área estreita",
        desc="A brita deu lugar à grama em volta da piscina."),
-  dict(arq="ad-playground-areia", titulo="Playground com areia",
+  dict(arq="ad-playground-areia", icone="brinquedo", titulo="Playground com areia",
        desc="A areia do entorno dos brinquedos deu lugar à grama."),
-  dict(arq="ad-playground-concreto", titulo="Playground em terraço",
+  dict(arq="ad-playground-concreto", icone="brinquedo", titulo="Playground em terraço",
        desc="O piso de concreto deu lugar à grama sob os brinquedos."),
-  dict(arq="ad-predio-gramado", titulo="Área externa de prédio",
+  dict(arq="ad-predio-gramado", icone="cidade", titulo="Área externa de prédio",
        desc="O piso cinza junto ao edifício ganhou um gramado."),
-  dict(arq="ad-entrada-pedra", titulo="Entrada com piso de pedra",
+  dict(arq="ad-entrada-pedra", icone="casa", titulo="Entrada com piso de pedra",
        desc="Faixas de grama sobre o piso de pedra da entrada."),
-  dict(arq="ad-patio-externo", titulo="Pátio externo",
+  dict(arq="ad-patio-externo", icone="folha", titulo="Pátio externo",
        desc="O piso de concreto deu lugar à grama."),
 ]
