@@ -1,127 +1,138 @@
-
-<!-- 1. HERO -->
+<!-- 1. HERO (bloco 01 da prévia) -->
 <section class="hero">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow">Grama sintética &middot; venda sob medida e instalação</p>
-      <h1 style="margin-top:16px">Transforme seu espaço <em>sem manutenção constante</em>.</h1>
-      <p class="sub">Soluções para residências, empresas, playgrounds e áreas de lazer. Encontre a grama ideal para o seu ambiente, compre na medida certa e conte com orientação especializada.</p>
+  <div class="wrap hero-grade">
+    <div class="hero-texto">
+      <p class="eyebrow">Grama sintética &middot; venda sob medida &middot; instalação</p>
+      <h1>Mais beleza para o seu espaço. <span class="v">Menos manutenção no seu dia a dia.</span></h1>
+      <p class="sub">Soluções em grama sintética para residências, empresas, playgrounds e áreas de lazer. Corte sob medida, orientação especializada e suporte prático na instalação.</p>
       <div class="cta-linha">
-        <a class="btn btn-zap" href="#" data-zap="hero"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2.05 22l5.3-1.38a9.87 9.87 0 0 0 4.69 1.19h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2Zm5.8 14.06c-.25.69-1.44 1.32-1.99 1.36-.53.05-1.02.24-3.44-.72-2.9-1.14-4.74-4.1-4.88-4.29-.14-.19-1.17-1.55-1.17-2.96s.74-2.1 1-2.39c.26-.29.57-.36.76-.36l.54.01c.18.01.41-.07.64.49.24.57.8 1.98.87 2.13.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.3.37-.42.5-.14.14-.29.29-.12.57.16.29.73 1.2 1.56 1.94 1.07.96 1.98 1.25 2.26 1.39.28.14.45.12.61-.07.17-.19.71-.83.9-1.11.19-.29.38-.24.64-.14.26.09 1.66.78 1.95.93.28.14.47.21.54.33.07.12.07.69-.17 1.37Z"/></svg>Solicitar orçamento pelo WhatsApp</a>
-        <a class="btn btn-linha" href="{{BASE}}calculadora/index.html">Calcular minha metragem</a>
+        <a class="btn btn-zap" href="#" data-zap="hero">{{ZAP}}Solicitar orçamento no WhatsApp</a>
+        <a class="btn btn-linha" href="{{BASE}}calculadora/index.html">{{ICON:calculadora}}Calcular minha metragem</a>
       </div>
-      <div class="selos">
-        <span class="selo">Venda sob medida</span>
-        <span class="selo">Instalação especializada</span>
-        <span class="selo">Atendimento regional</span>
-        <span class="selo">12 anos de mercado</span>
-      </div>
+      <ul class="hero-selos">
+        <li>{{ICON:alvo}}<span>Venda <br>sob medida</span></li>
+        <li>{{ICON:capacete}}<span>Instalação <br>especializada</span></li>
+        <li>{{ICON:pin}}<span>Atendimento <br>regional</span></li>
+        <li>{{ICON:calendario}}<span>12 anos <br>de mercado</span></li>
+      </ul>
     </div>
-    {{HERO}}
+    <div class="hero-foto">{{HERO}}</div>
   </div>
+  <svg class="hero-onda" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 96C300 64 520 120 860 92s420-70 580-92v120H0z" fill="#E9DFC6"/>
+    <path d="M0 112C320 84 560 126 900 104s400-58 540-84v100H0z" fill="#2E8B12"/>
+    <path d="M0 120C380 96 640 128 980 112s340-40 460-62v70H0z" fill="#0B4F22"/>
+  </svg>
 </section>
 
-<!-- 2. BENEFÍCIOS RÁPIDOS -->
+<!-- 2. BENEFÍCIOS (bloco 02) -->
 <div class="beneficios">
   <div class="wrap">
     <ul>
-      <li>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6c3.1 3.5 4.9 5.9 4.9 8.3a4.9 4.9 0 0 1-9.8 0c0-2.4 1.8-4.8 4.9-8.3Z"/><path d="M4.6 19.4 19.4 4.6"/></svg>
-        Não precisa regar
-      </li>
-      <li>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c0 8.3-5.2 13.4-12.4 13.4C7.6 9.1 12.8 4 20 4Z"/><path d="M4.4 20c1.2-4.1 3.5-7.2 6.9-9.4"/></svg>
-        Baixa manutenção
-      </li>
-      <li>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 2.8 6 13.2h5.1L10.4 21l7.2-10.4h-5.1l.7-7.8Z"/></svg>
-        Instalação rápida
-      </li>
-      <li>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.9"/><path d="M12 2.6v2.1M12 19.3v2.1M21.4 12h-2.1M4.7 12H2.6M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5M18.6 18.6l-1.5-1.5M6.9 6.9 5.4 5.4"/></svg>
-        Verde o ano inteiro
-      </li>
-      <li>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 10.8 12 4.2l8.4 6.6V20a.8.8 0 0 1-.8.8H4.4a.8.8 0 0 1-.8-.8Z"/><path d="M9.6 20.8v-5.6h4.8v5.6"/></svg>
-        Ambientes internos e externos
-      </li>
+      <li><span class="folha-ico">{{ICON:gota-off}}</span>Não precisa <br>regar</li>
+      <li><span class="folha-ico">{{ICON:folha}}</span>Baixa <br>manutenção</li>
+      <li><span class="folha-ico">{{ICON:raio}}</span>Instalação <br>rápida</li>
+      <li><span class="folha-ico">{{ICON:sol}}</span>Verde o <br>ano inteiro</li>
+      <li><span class="folha-ico">{{ICON:casa}}</span>Ambientes <br>internos e externos</li>
     </ul>
   </div>
 </div>
 
-<!-- 3. ONDE UTILIZAR -->
-<section id="aplicacoes">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Onde utilizar</p>
-      <h2>Um mesmo produto, muitos ambientes.</h2>
-      <p class="lead">Grama sintética funciona bem onde a grama natural é difícil de manter — e em vários lugares onde ela simplesmente não vinga.</p>
+<!-- 3. ONDE UTILIZAR (bloco 03) -->
+<section id="aplicacoes" class="sec-aplic">
+  <div class="wrap aplic-grade">
+    <div class="aplic-texto">
+      <p class="eyebrow">Versatilidade</p>
+      <h2>A grama sintética em <em>diversas aplicações</em></h2>
+      <p class="lead">Um único produto, <strong>múltiplas possibilidades.</strong> Beleza, <strong>praticidade e versatilidade</strong> para valorizar diferentes espaços, residenciais e comerciais.</p>
+      <p class="aplic-mais">{{APLICACOES_TEXTO}}</p>
     </div>
     {{APLICACOES}}
-    </div>
+  </div>
+  <div class="faixa-verde">
+    <ul class="wrap">
+      <li>{{ICON:camadas}}<span>Versátil e <br>multifuncional</span></li>
+      <li>{{ICON:folha}}<span>Baixa <br>manutenção</span></li>
+      <li>{{ICON:raio}}<span>Instalação <br>rápida</span></li>
+      <li>{{ICON:sol}}<span>Verde o <br>ano inteiro</span></li>
+      <li>{{ICON:casa}}<span>Uso interno <br>e externo</span></li>
+    </ul>
   </div>
 </section>
 
-<!-- 4. POR QUE ESCOLHER -->
-<section style="background:var(--surface-2)">
+<!-- 4. POR QUE ESCOLHER (bloco 04) -->
+<section class="sec-razoes">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="cab">
       <p class="eyebrow">Por que escolher</p>
-      <h2>O que muda depois que a grama sintética entra.</h2>
+      <h2>O que muda depois que a <em>grama sintética</em> entra.</h2>
     </div>
     <div class="razoes">
-      <div class="razao"><span class="n">01</span><h3>Menos manutenção</h3><p>Reduz a necessidade de cortar, adubar e cuidar constantemente do gramado.</p></div>
-      <div class="razao"><span class="n">02</span><h3>Sem barro e áreas falhadas</h3><p>Ajuda a manter aparência uniforme em locais onde a grama natural é difícil de conservar.</p></div>
-      <div class="razao"><span class="n">03</span><h3>Visual verde durante o ano</h3><p>Aparência consistente independentemente das estações.</p></div>
-      <div class="razao"><span class="n">04</span><h3>Economia de água</h3><p>Não exige irrigação como um gramado natural.</p></div>
-      <div class="razao"><span class="n">05</span><h3>Mais possibilidades de aplicação</h3><p>Pode ser utilizada em locais onde a grama natural não funciona bem.</p></div>
-      <div class="razao"><span class="n">06</span><h3>Resistência conforme o uso</h3><p>Escolhendo o modelo correto para cada aplicação.</p></div>
+      <div class="razao"><span class="ico-caixa">{{ICON:broto}}</span><div><h3>Menos manutenção</h3><p>Reduz a necessidade de cortar, adubar e cuidar constantemente do gramado.</p></div></div>
+      <div class="razao"><span class="ico-caixa">{{ICON:barro}}</span><div><h3>Sem barro e áreas falhadas</h3><p>Ajuda a manter aparência uniforme em locais onde a grama natural é difícil de conservar.</p></div></div>
+      <div class="razao"><span class="ico-caixa">{{ICON:grama}}</span><div><h3>Visual verde durante o ano</h3><p>Aparência consistente e bem cuidada, independentemente das estações.</p></div></div>
+      <div class="razao"><span class="ico-caixa">{{ICON:gota-off}}</span><div><h3>Economia de água</h3><p>Não exige irrigação como um gramado natural, trazendo mais praticidade e economia.</p></div></div>
+      <div class="razao"><span class="ico-caixa">{{ICON:camadas}}</span><div><h3>Mais possibilidades de aplicação</h3><p>Pode ser utilizada em jardins, playgrounds, áreas de lazer, piscinas, escolas, empresas e muito mais.</p></div></div>
+      <div class="razao"><span class="ico-caixa">{{ICON:escudo}}</span><div><h3>Resistência conforme o uso</h3><p>Escolhendo a linha certa, o desempenho acompanha a aplicação do seu ambiente.</p></div></div>
     </div>
-    <div class="cta-linha" style="margin-top:28px">
-      <a class="btn btn-zap" href="#" data-zap="transformar">Quero transformar meu espaço</a>
+    <div class="cta-linha">
+      <a class="btn btn-zap" href="#" data-zap="transformar">{{ZAP}}Quero transformar meu espaço{{ICON:seta}}</a>
     </div>
   </div>
+  <div class="grama-rodape" aria-hidden="true"></div>
 </section>
 
-<!-- 5. MODELOS -->
-<section id="modelos">
+<!-- 5. MODELOS (bloco 05) -->
+<section id="modelos" class="sec-modelos">
+  <span class="grama-canto" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Qual grama escolher</p>
-      <h2>Escolha a linha pela altura, pelo visual e pelo uso.</h2>
-      <p class="lead">Sete linhas, com fibras de 10 a 32 mm. A mesma grama pode ser usada em espaços diferentes: o que define a certa é a intensidade de uso e o efeito visual que você quer.</p>
+    <div class="cab">
+      <p class="eyebrow">Nossas linhas</p>
+      <h2>Linha de <span class="v">Gramas Sintéticas</span></h2>
+      <p class="lead">Soluções para decoração, lazer e paisagismo, com diferentes alturas, acabamentos e aplicações.</p>
     </div>
     <p class="chamada-preco"><span>Grama Sintética</span> a partir de <strong>R$ {{PRECO}}</strong> o m²</p>
     {{MODELOS}}
-    <div class="cta-linha" style="margin-top:28px">
-      <a class="btn btn-zap" href="#" data-zap="orientacao">Não sei qual escolher — quero orientação</a>
+    <div class="cta-linha centro">
+      <a class="btn btn-zap" href="#" data-zap="orientacao">{{ZAP}}Não sei qual escolher — quero orientação</a>
     </div>
   </div>
+  {{ONDA}}
 </section>
 
-<!-- 6. ANTES E DEPOIS -->
-<section style="background:var(--surface-2)">
+<!-- 6. ANTES E DEPOIS (bloco 06) -->
+<section class="sec-ad">
+  <span class="grama-canto" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Antes e depois</p>
-      <h2>O mesmo espaço, duas fotos.</h2>
+    <div class="cab cab-duo">
+      <div>
+        <p class="eyebrow">Projetos reais</p>
+        <h2>Antes e depois <br>com <span class="v">Mega Gramas</span></h2>
+      </div>
+      <p class="lead">Veja na prática como a grama sintética transforma diferentes ambientes, com mais beleza, conforto e praticidade.</p>
     </div>
     {{ANTES_DEPOIS}}
   </div>
+  {{ONDA}}
 </section>
 
-<!-- 7. CALCULADORA -->
+<!-- 7. CALCULADORA (bloco 07) -->
 <section id="calculadora" class="calc">
+  <span class="grama-canto" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Calculadora de metragem</p>
-      <h2>Quanto de grama eu preciso?</h2>
-      <p class="lead">A grama é vendida por m² inteiro, mas vem em <strong>rolo de 2,00 m de largura</strong>. Por isso a conta não para em largura × comprimento: o espaço precisa ser coberto por faixas inteiras, e a última quase sempre sobra. A calculadora mostra a área real, a grama a comprar, os rolos e a cola.</p>
+    <div class="cab">
+      <p class="eyebrow">Calculadora de área</p>
+      <h2>Quanto de grama <em>eu preciso?</em></h2>
+      <p class="lead">Use nossa calculadora para descobrir a quantidade ideal de grama sintética para o seu projeto, considerando o rolo de 2&nbsp;m de largura e a venda em m² inteiros.</p>
     </div>
 
     <!--CALC:INICIO-->
     <div class="calc-box">
       <div class="calc-entrada">
+        <div class="calc-titulo">
+          <span class="ico-caixa ico-lima">{{ICON:calculadora}}</span>
+          <div><h3>Calcule a área do seu espaço</h3><p>Informe as medidas e veja a quantidade de grama necessária.</p></div>
+        </div>
         <div class="campo">
           <label for="ent-largura">Largura do espaço</label>
           <div class="entrada">
@@ -143,26 +154,31 @@
           <div class="v" id="res-area">—</div>
         </div>
 
-        <details class="porque">
-          <summary>Por que não é só largura × comprimento?</summary>
+        <div class="porque">
+          <h4>{{ICON:info}}Por que não é só largura × comprimento?</h4>
           <div id="porque-corpo"></div>
-        </details>
+        </div>
 
-        <p class="calc-rodape">Recortes, canteiros, degraus e áreas irregulares mudam a conta. Se o seu espaço não é um retângulo, envie as medidas e uma foto — nossa equipe calcula a quantidade e indica a linha adequada para a aplicação.</p>
+        <p class="calc-rodape">Recortes, canteiros, degraus e áreas irregulares mudam a conta. Se o seu espaço não é um retângulo, envie as medidas e uma foto — nossa equipe calcula a quantidade e indica a linha adequada.</p>
       </div>
 
       <div class="calc-saida">
+        <p class="res-titulo">{{ICON:check}}Resultado do cálculo</p>
         <div class="resultado" id="resultado" aria-live="polite">
           <div class="res-destaque">
-            <div class="k">Quantidade recomendada para compra</div>
+            <div class="k">Você precisa comprar</div>
             <div class="v" id="res-compra">—</div>
             <div class="eq" id="res-eq"></div>
           </div>
+          <div class="res-bloco res-rolos">
+            <span class="ico-caixa">{{ICON:rolo}}</span>
+            <div><h3>Rolos que você recebe <span>estimativa</span></h3><p id="res-rolos">—</p></div>
+          </div>
           <div class="res-linhas">
-            <div class="res-item"><div class="k">Grama para a instalação</div><div class="v" id="res-instalacao">—</div></div>
-            <div class="res-item"><div class="k">Faixas de 2 m</div><div class="v" id="res-faixas">—</div></div>
-            <div class="res-item"><div class="k">Emendas</div><div class="v" id="res-emendas">—</div></div>
-            <div class="res-item"><div class="k">Sobra de corte</div><div class="v" id="res-sobra">—</div></div>
+            <div class="res-item">{{ICON:expandir}}<div><div class="k">Grama para a instalação</div><div class="v" id="res-instalacao">—</div></div></div>
+            <div class="res-item">{{ICON:rolo}}<div><div class="k">Faixas do rolo</div><div class="v" id="res-faixas">—</div></div></div>
+            <div class="res-item">{{ICON:tesoura}}<div><div class="k">Emendas</div><div class="v" id="res-emendas">—</div></div></div>
+            <div class="res-item">{{ICON:sobra}}<div><div class="k">Sobra de corte</div><div class="v" id="res-sobra">—</div></div></div>
           </div>
         </div>
 
@@ -170,141 +186,190 @@
           <div id="diagrama"></div>
           <div class="legenda">
             <span><i class="lg-grama"></i> Grama</span>
+            <span><i class="lg-emenda"></i> Emenda (entre faixas)</span>
             <span><i class="lg-sobra"></i> Sobra de corte</span>
-            <span><i class="lg-emenda"></i> Emenda</span>
           </div>
         </div>
 
         <p class="res-alt" id="res-alternativa"></p>
 
         <div class="res-bloco">
-          <h3>Rolos que você recebe <span>estimativa</span></h3>
-          <p id="res-rolos">—</p>
-        </div>
-
-        <div class="res-bloco">
-          <h3>Cola de contato Quimicolla <span>estimativa</span></h3>
+          <span class="ico-caixa">{{ICON:pacote}}</span>
+          <div><h3>Cola de contato Quimicolla <span>estimativa</span></h3>
           <p id="res-cola">—</p>
-          <p class="res-cola-margem" id="res-cola-margem"></p>
+          <p class="res-cola-margem" id="res-cola-margem"></p></div>
         </div>
 
         <p class="calc-aviso">As quantidades de grama sintética e cola apresentadas são estimativas para auxiliar no planejamento do seu projeto. O consumo de materiais poderá variar conforme as características do ambiente, a superfície, os recortes, o método de instalação e a técnica utilizada por cada profissional. Recomendamos consultar nossa equipe para confirmar as quantidades antes da compra.</p>
 
-        <a class="btn btn-zap btn-bloco" href="#" data-zap="calculadora"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2.05 22l5.3-1.38a9.87 9.87 0 0 0 4.69 1.19h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2Zm5.8 14.06c-.25.69-1.44 1.32-1.99 1.36-.53.05-1.02.24-3.44-.72-2.9-1.14-4.74-4.1-4.88-4.29-.14-.19-1.17-1.55-1.17-2.96s.74-2.1 1-2.39c.26-.29.57-.36.76-.36l.54.01c.18.01.41-.07.64.49.24.57.8 1.98.87 2.13.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.3.37-.42.5-.14.14-.29.29-.12.57.16.29.73 1.2 1.56 1.94 1.07.96 1.98 1.25 2.26 1.39.28.14.45.12.61-.07.17-.19.71-.83.9-1.11.19-.29.38-.24.64-.14.26.09 1.66.78 1.95.93.28.14.47.21.54.33.07.12.07.69-.17 1.37Z"/></svg>Pedir orçamento com estas medidas</a>
+        <a class="btn btn-zap btn-bloco" href="#" data-zap="calculadora">{{ZAP}}Quero um orçamento com essas medidas{{ICON:seta}}</a>
+      </div>
+
+      <div class="calc-explica">
+        <p class="eyebrow">Saiba como calcular</p>
+        <h3 class="h3-grande">Como calcular os <span class="v">m²</span>?</h3>
+        <p>É simples: multiplique a largura pelo comprimento do espaço. Esse é o total de metros quadrados (m²) da sua área.</p>
+        <p class="formula">Área (m²) = Largura (m) × Comprimento (m)</p>
+        <h4>{{ICON:expandir}}Exemplo prático</h4>
+        <div class="exemplo">
+          <div class="exemplo-fig"><span class="cota-x">7,50 m</span><span class="cota-y">7,00 m</span><div class="exemplo-grama">52,50 m²</div></div>
+          <p class="formula">7,50 m × 7,00 m <br>= 52,50 m²</p>
+        </div>
+        <h4>{{ICON:rolo}}Como a grama vem em rolos?</h4>
+        <p>Nossas gramas vêm em rolos de 2,00&nbsp;m de largura e até 25&nbsp;m de comprimento (50&nbsp;m²), vendidos por m² inteiro. Por isso dividimos a largura do seu espaço por 2,00&nbsp;m para saber quantas faixas serão necessárias.</p>
+        <p class="formula formula-p"><strong>Exemplo:</strong> 7,50 m ÷ 2,00 m = 3,75 → <strong>4 faixas</strong> (arredondamento)</p>
+        <div class="dica">
+          {{ICON:lampada}}
+          <div><h4>Dica importante</h4><p>Todas as faixas são assentadas no mesmo sentido das fibras. Faixa invertida muda a forma como a luz bate na grama e o trecho parece de outra cor.</p></div>
+        </div>
       </div>
     </div>
     <!--CALC:FIM-->
   </div>
+  {{ONDA}}
 </section>
 
-<!-- 8. COMO FUNCIONA -->
-<section id="como-funciona">
+<!-- 8. COMO FUNCIONA (bloco 08) -->
+<section id="como-funciona" class="sec-passos">
+  <span class="grama-canto" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="sec-head">
+    <div class="cab">
       <p class="eyebrow">Como funciona</p>
-      <h2>Do orçamento à instalação, em cinco passos.</h2>
+      <h2>Do orçamento à instalação, <em>em cinco passos.</em></h2>
+      <p class="lead">Um processo simples, rápido e com acompanhamento da nossa equipe em todas as etapas.</p>
     </div>
     <ol class="passos">
-      <li><span>Você envia as medidas e fotos do espaço.</span></li>
-      <li><span>Nossa equipe indica o produto adequado.</span></li>
-      <li><span>Você recebe seu orçamento.</span></li>
-      <li><span>Agenda a instalação, quando aplicável.</span></li>
-      <li><span>Aproveita seu novo ambiente.</span></li>
+      <li>{{PASSO:1}}<div class="passo-corpo"><span class="ico-caixa">{{ICON:camera}}</span><span class="passo-txt">Você envia as medidas e fotos do espaço.</span></div></li>
+      <li>{{PASSO:2}}<div class="passo-corpo"><span class="ico-caixa">{{ICON:camadas}}</span><span class="passo-txt">Nossa equipe indica o produto adequado.</span></div></li>
+      <li>{{PASSO:3}}<div class="passo-corpo"><span class="ico-caixa">{{ICON:orcamento}}</span><span class="passo-txt">Você recebe seu orçamento.</span></div></li>
+      <li>{{PASSO:4}}<div class="passo-corpo"><span class="ico-caixa">{{ICON:calendario}}</span><span class="passo-txt">Agenda a instalação, quando aplicável.</span></div></li>
+      <li>{{PASSO:5}}<div class="passo-corpo"><span class="ico-caixa">{{ICON:festa}}</span><span class="passo-txt">Aproveita seu novo ambiente.</span></div></li>
     </ol>
+    <p class="pilula-final">{{ICON:check}}Mais praticidade, segurança e um resultado de qualidade.</p>
   </div>
+  {{ONDA}}
 </section>
 
-<!-- 9. PROVAS DE CONFIANÇA -->
-<section style="background:var(--surface-2)">
+<!-- 9. CONFIANÇA (bloco 09, sem nota e depoimentos fictícios) -->
+<section class="sec-confianca">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Confiança</p>
-      <h2>Doze anos de espaços entregues.</h2>
-      <p class="lead">Mais de 500 clientes atendidos, de jardins residenciais a áreas comerciais. Cada projeto começa conversando sobre o seu espaço.</p>
+    <div class="cab cab-confianca">
+      <div>
+        <p class="eyebrow">Nossos clientes</p>
+        <h2>Por que escolhem a <span class="v">Mega Gramas</span>.</h2>
+        <p class="lead">Mais de 500 clientes atendidos, de jardins residenciais a áreas comerciais.</p>
+      </div>
+      <div class="numeros">
+        <div class="numero-caixa"><span class="v">12</span><span class="k">anos de mercado</span></div>
+        <div class="numero-selo">{{ICON:selo}}<span><strong>+ de 500</strong>clientes satisfeitos</span></div>
+      </div>
     </div>
     {{PROVA}}
+    <div class="cta-linha centro">
+      <a class="btn btn-zap" href="#" data-zap="final">{{ZAP}}Quero um orçamento também{{ICON:seta}}</a>
+    </div>
   </div>
 </section>
 
-<!-- 10. DIFERENCIAIS -->
-<section>
+<!-- 10. DIFERENCIAIS + PRAZOS (bloco 10) -->
+<section class="sec-dif">
+  <span class="grama-canto grama-alta" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Por que comprar conosco</p>
-      <h2>A diferença está antes da compra.</h2>
+    <div class="cab">
+      <p class="eyebrow eyebrow-barra">Por que comprar conosco</p>
+      <h2>A diferença está <br><span class="v">antes da compra.</span></h2>
       <p class="lead">Grama sintética é um produto simples. O que separa um projeto bem resolvido de um problema é a escolha do modelo e a quantidade certa.</p>
     </div>
     <div class="dif">
-      <div class="dif-item"><span class="mk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.6 5.2 5.2L20 6.4"/></svg></span><div><h3>Orientação especializada</h3><p>Ajuda para escolher altura e modelo conforme a aplicação.</p></div></div>
-      <div class="dif-item"><span class="mk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.6 5.2 5.2L20 6.4"/></svg></span><div><h3>Cálculo da quantidade</h3><p>Suporte para evitar compra de material em excesso ou insuficiente.</p></div></div>
-      <div class="dif-item"><span class="mk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.6 5.2 5.2L20 6.4"/></svg></span><div><h3>Venda sob medida</h3><p>Cortes conforme a necessidade do projeto, quando disponível.</p></div></div>
-      <div class="dif-item"><span class="mk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.6 5.2 5.2L20 6.4"/></svg></span><div><h3>Instalação especializada</h3><p>Serviço de instalação quando aplicável à sua região.</p></div></div>
-      <div class="dif-item"><span class="mk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.6 5.2 5.2L20 6.4"/></svg></span><div><h3>Amostras físicas</h3><p>Possibilidade de conhecer textura e aparência antes de decidir, quando disponível.</p></div></div>
-      <div class="dif-item"><span class="mk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.6 5.2 5.2L20 6.4"/></svg></span><div><h3>Residencial e comercial</h3><p>Casas, empresas, escolas, condomínios e outros projetos.</p></div></div>
+      <div class="dif-item"><span class="ico-caixa ico-escura">{{ICON:fone}}</span><div><h3>Orientação especializada</h3><p>Ajuda para escolher altura e modelo conforme a aplicação.</p></div></div>
+      <div class="dif-item"><span class="ico-caixa ico-escura">{{ICON:calculadora}}</span><div><h3>Cálculo da quantidade</h3><p>Suporte para evitar compra de material em excesso ou insuficiente.</p></div></div>
+      <div class="dif-item"><span class="ico-caixa ico-escura">{{ICON:rolo}}</span><div><h3>Venda sob medida</h3><p>Cortes conforme a necessidade do projeto, em m² inteiros a partir de 1 m².</p></div></div>
+      <div class="dif-item"><span class="ico-caixa ico-escura">{{ICON:capacete}}</span><div><h3>Instalação especializada</h3><p>Serviço de instalação quando aplicável à sua região.</p></div></div>
+      <div class="dif-item"><span class="ico-caixa ico-escura">{{ICON:amostras}}</span><div><h3>Amostras físicas</h3><p>Possibilidade de conhecer textura e aparência antes de decidir, quando disponível.</p></div></div>
+      <div class="dif-item"><span class="ico-caixa ico-escura">{{ICON:cidade}}</span><div><h3>Residencial e comercial</h3><p>Casas, empresas, escolas, condomínios e outros projetos.</p></div></div>
     </div>
-    <div class="faixa-extra">
-      <span class="selo">Cola de contato para a instalação</span>
-      <span class="selo">Entrega para todo o Brasil</span>
-      <span class="selo">Suporte durante o projeto</span>
-      <span class="selo">Produtos selecionados</span>
-    </div>
+    {{PRAZOS}}
+    <ul class="faixa-selos">
+      <li>{{ICON:escudo}}<span><strong>Garantia de 3 a 12 meses,</strong> conforme o modelo.</span></li>
+      <li>{{ICON:caminhao}}<span><strong>Entrega para todo o Brasil.</strong></span></li>
+      <li>{{ICON:mensagem}}<span><strong>Suporte durante o projeto.</strong></span></li>
+      <li>{{ICON:medalha}}<span><strong>Produtos selecionados.</strong></span></li>
+    </ul>
   </div>
+  {{ONDA}}
 </section>
 
-<!-- 11. FORMATOS DE ATENDIMENTO -->
-<section style="background:var(--surface-2)">
+<!-- 11. FORMAS DE ATENDIMENTO (bloco 11) -->
+<section class="sec-formas">
+  <span class="grama-canto" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Formas de atendimento</p>
-      <h2>Só o material, ou material e instalação.</h2>
+    <div class="cab">
+      <p class="eyebrow eyebrow-barra">Formas de atendimento</p>
+      <h2>Só o material, ou <em>material e instalação.</em></h2>
+      <p class="lead">Escolha a opção ideal para o seu projeto e conte com o suporte da nossa equipe em todas as etapas.</p>
     </div>
     <div class="formatos">
-      <div class="formato"><span class="n">Opção 1</span><h3>Somente a grama</h3><p>Fornecimento do material na medida necessária, para quem já tem instalador.</p></div>
-      <div class="formato"><span class="n">Opção 2</span><h3>Grama + instalação</h3><p>Serviço completo, conforme a disponibilidade da sua região.</p></div>
-      <div class="formato"><span class="n">Opção 3</span><h3>Projetos comerciais</h3><p>Atendimento para empresas, condomínios, escolas, arquitetos e outros projetos.</p></div>
+      <div class="formato">{{FORMA:1}}<div class="formato-corpo"><span class="ico-caixa">{{ICON:rolo}}</span><div><h3>Somente a grama</h3><p>Fornecimento do material na medida necessária, para quem já tem instalador.</p></div></div></div>
+      <div class="formato">{{FORMA:2}}<div class="formato-corpo"><span class="ico-caixa">{{ICON:ferramentas}}</span><div><h3>Grama + instalação</h3><p>Serviço completo, conforme a disponibilidade da sua região.</p></div></div></div>
+      <div class="formato">{{FORMA:3}}<div class="formato-corpo"><span class="ico-caixa">{{ICON:predio}}</span><div><h3>Projetos comerciais</h3><p>Atendimento para empresas, condomínios, escolas, arquitetos e outros projetos.</p></div></div></div>
     </div>
-    <div class="cta-linha" style="margin-top:28px">
-      <a class="btn btn-zap" href="#" data-zap="projeto">Consultar meu projeto</a>
+    <div class="cta-linha centro">
+      <a class="btn btn-zap" href="#" data-zap="projeto">{{ZAP}}Consultar meu projeto{{ICON:seta}}</a>
     </div>
   </div>
+  {{ONDA}}
 </section>
 
-<!-- 11b. COLAS -->
-<section id="colas">
+<!-- 12. COLAS QUIMICOLLA (bloco 12) -->
+<section id="colas" class="sec-colas">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Complemento da instalação</p>
-      <h2>Linha de colas de contato <span class="marca-quimi">Quimicolla</span>.</h2>
-      <p class="lead">Além da grama sintética, a Mega Gramas comercializa a linha de colas de contato Quimicolla, usada na instalação. Escolha a embalagem conforme a metragem do projeto.</p>
+    <div class="colas-grade">
+      <div class="colas-texto">
+        <span class="barra-vermelha" aria-hidden="true"></span>
+        <h2>Linha completa de <br>Colas de Contato <br><span class="quimi">Quimicolla</span></h2>
+        <p class="colas-sub">Qualidade e confiança para uma instalação profissional.</p>
+        <p>Trabalhamos com a linha de colas de contato Quimicolla para a instalação da grama sintética, com embalagens que atendem desde pequenos ajustes até aplicações maiores.</p>
+        <a class="btn btn-escuro" href="#" data-zap="colas">Consultar colas disponíveis{{ICON:seta}}</a>
+      </div>
+      {{COLAS}}
     </div>
-    {{COLAS}}
-    <p class="ad-legenda">O rendimento é uma estimativa e varia conforme a superfície e a técnica de aplicação. Valores e orientação de uso são informados pelo WhatsApp.</p>
-    <div class="cta-linha" style="margin-top:22px">
-      <a class="btn btn-zap" href="#" data-zap="colas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2.05 22l5.3-1.38a9.87 9.87 0 0 0 4.69 1.19h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2Zm5.8 14.06c-.25.69-1.44 1.32-1.99 1.36-.53.05-1.02.24-3.44-.72-2.9-1.14-4.74-4.1-4.88-4.29-.14-.19-1.17-1.55-1.17-2.96s.74-2.1 1-2.39c.26-.29.57-.36.76-.36l.54.01c.18.01.41-.07.64.49.24.57.8 1.98.87 2.13.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.3.37-.42.5-.14.14-.29.29-.12.57.16.29.73 1.2 1.56 1.94 1.07.96 1.98 1.25 2.26 1.39.28.14.45.12.61-.07.17-.19.71-.83.9-1.11.19-.29.38-.24.64-.14.26.09 1.66.78 1.95.93.28.14.47.21.54.33.07.12.07.69-.17 1.37Z"/></svg>Consultar valores e orientações</a>
-    </div>
+    <ul class="faixa-escura">
+      <li>{{ICON:camadas}}<span>Três embalagens</span></li>
+      <li>{{ICON:expandir}}<span>Rendimento de 3 a 100 m²</span></li>
+      <li>{{ICON:pacote}}<span>Opções para diferentes projetos</span></li>
+      <li>{{ICON:fone}}<span>Suporte para sua obra</span></li>
+    </ul>
   </div>
+  <div class="grama-rodape" aria-hidden="true"></div>
 </section>
 
-<!-- 12. FAQ -->
-<section id="faq">
-  <div class="wrap-s">
-    <div class="sec-head">
-      <p class="eyebrow">Perguntas frequentes</p>
-      <h2>O que as pessoas perguntam antes de fechar.</h2>
+<!-- 13. FAQ (bloco 13) -->
+<section id="faq" class="sec-faq">
+  <div class="wrap">
+    <div class="cab cab-centro">
+      <p class="eyebrow">Central de dúvidas</p>
+      <h2>Suas dúvidas, <em>nossas respostas.</em></h2>
+      <p class="lead">Encontre as principais informações para escolher a grama sintética ideal para seu espaço.</p>
     </div>
     {{FAQ_HOME}}
   </div>
 </section>
 
-<!-- 13. CTA FINAL -->
+<!-- 14. CTA FINAL (bloco 14) -->
 <section class="final">
-  <div class="wrap-s">
-    <h2>Pronto para transformar seu espaço?</h2>
-    <p>Envie uma foto e as medidas da sua área pelo WhatsApp. Nossa equipe ajuda você a escolher a grama sintética adequada, calcular a quantidade necessária e preparar seu orçamento.</p>
-    <div class="cta-linha">
-      <a class="btn btn-claro" href="#" data-zap="final">Receber orçamento</a>
+  <div class="wrap final-grade">
+    <div class="final-texto">
+      <p class="eyebrow">Vamos começar?</p>
+      <h2>Pronto para <br><span class="v">transformar seu espaço?</span></h2>
+      <p>Envie uma foto e as medidas da sua área pelo WhatsApp. Nossa equipe ajuda você a escolher a grama sintética ideal, calcular a quantidade necessária e preparar seu orçamento.</p>
+      <ul class="final-selos">
+        <li>{{ICON:cronometro}}<span>Atendimento <br>rápido</span></li>
+        <li>{{ICON:camadas}}<span>Orientação <br>especializada</span></li>
+        <li>{{ICON:calculadora}}<span>Orçamento <br>sem compromisso</span></li>
+      </ul>
+      <a class="btn btn-lima" href="#" data-zap="final">{{ZAP}}Receber meu orçamento no WhatsApp{{ICON:seta}}</a>
+      <p class="micro">{{ICON:relogio}}Leva menos de 1 minuto para enviar as informações.</p>
     </div>
-    <p class="micro">Leva menos de 1 minuto para enviar as informações</p>
+    <div class="final-foto">{{CTA_FOTO}}</div>
   </div>
 </section>
-
