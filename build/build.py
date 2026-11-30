@@ -244,8 +244,9 @@ def amostra(m, classe='foto-16x9'):
 
 def capa_modelo(m, classe='foto-16x9'):
     if m['foto']:
+        alt = m.get('foto_altura', m['altura'])
         return foto_real('{{BASE}}', m['foto'],
-                         f'Close da fibra de grama sintética de {m["altura"]} de altura', classe)
+                         f'Close da fibra de grama sintética de {alt} de altura', classe)
     return amostra(m, classe)
 
 
@@ -291,7 +292,9 @@ def prova_html():
 
 def colas_html():
     cards = ''.join(
-        f'<div class="cola"><h3>{c["nome"]}</h3>'
+        f'<div class="cola"><div class="cola-foto">'
+        + foto_real('{{BASE}}', c['foto'], f'Embalagem da cola de contato {c["nome"]}', 'foto-1x1', 600, 600)
+        + f'</div><h3>{c["nome"]}</h3>'
         f'<p class="rend"><span>Rendimento estimado</span><strong>{c["rendimento"]}</strong></p></div>'
         for c in COLAS)
     return f'<div class="colas">{cards}</div>'
@@ -414,7 +417,13 @@ def gerar_modelo(m):
     perguntas = [q for q in PERGUNTAS if q['g'] in ('escolha', 'instalacao')]
     desc = (m['texto'][0] + ' Consulte o valor e peça orientação pelo WhatsApp.')
     foto_html = capa_modelo(m)
-    legenda = (f'<p class="legenda-foto">Fibra de {m["altura"]} vista de perto.</p>' if m['foto'] else '')
+    if m.get('foto_altura'):
+        legenda = (f'<p class="legenda-foto">Foto ilustrativa: fibra verde de {m["foto_altura"]}. '
+                   f'A {m["nome"]} tem fibras de {m["altura"]}.</p>')
+    elif m['foto']:
+        legenda = f'<p class="legenda-foto">Fibra de {m["altura"]} vista de perto.</p>'
+    else:
+        legenda = ''
     corpo = f'''<section class="pagina-hero">
   <div class="wrap">
     {migalhas('{{BASE}}', [("Modelos", "index.html#modelos"), (m['nome'], None)])}

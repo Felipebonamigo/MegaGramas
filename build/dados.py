@@ -69,14 +69,18 @@ PERGUNTAS = [
 # preço individual nem especificação técnica não confirmada (UV, drenagem,
 # durabilidade). O preço inicial da linha, R$ 19,90, aparece numa chamada só.
 #
-# foto=None => o card mostra a amostra de cor da linha, sem foto. Hoje só há
-# fotos de fibra para três alturas (12, 20 e 30 mm); as demais linhas esperam
-# fotos do cliente.
+# Fotos de fibra (orientação do cliente, 30/11/2026): só existem closes de
+# 12, 20 e 32 mm. Decor 12mm e Plus 12mm usam a mesma foto, porque as fibras
+# são visualmente semelhantes. Nas verdes convencionais a diferença é a altura,
+# então a Econômica 10mm usa o close de 12 mm marcado como ilustrativo
+# (foto_altura diz a altura real da foto). As linhas Natural pedem foto que
+# respeite tons e altura: a Natural Garden 20mm segue sem foto até existir uma.
+# foto=None => o card mostra a amostra de cor da linha.
 MODELOS = [
  dict(
   slug="mega-economica-10mm", nome="Mega Econômica 10mm", altura="10mm",
   linha="Linha Econômica", indicacao="Ambientes internos e áreas externas cobertas",
-  foto=None, cores=["#3F9A2E"],
+  foto="fibra-12mm", foto_altura="12mm", cores=["#3F9A2E"],
   texto=["A Mega Econômica 10mm é uma linha de grama sintética desenvolvida para quem busca uma solução prática, econômica e acessível para renovar ambientes.",
          "Com fibras verdes de 10mm de altura e perfil baixo e compacto, é uma excelente opção para projetos decorativos."],
   specs=[("Altura das fibras", "10mm"), ("Cor", "Verde"), ("Categoria", "Linha Econômica"),
@@ -87,7 +91,7 @@ MODELOS = [
  dict(
   slug="mega-decor-12mm", nome="Mega Decor 12mm", altura="12mm",
   linha="Linha Decorativa", indicacao="Ambientes internos e áreas externas cobertas",
-  foto=None, cores=["#43A02E"],
+  foto="fibra-12mm", cores=["#43A02E"],
   texto=["A Mega Decor 12mm é uma linha de grama sintética decorativa, ideal para quem deseja transformar ambientes de forma simples, prática e econômica.",
          "Com fibras de 12mm de altura e coloração verde, proporciona um visual agradável e um toque de natureza aos espaços, valorizando a decoração de ambientes residenciais e comerciais.",
          "Versátil e funcional, é indicada para ambientes internos, sacadas e varandas cobertas, vitrines, eventos, cenários e espaços decorativos."],
@@ -166,10 +170,11 @@ ROLO_COMPRIMENTO = 25
 # Linha de colas de contato Quimicolla, revendida pela Mega Gramas, com
 # autorização do cliente para usar nome e marca. Rendimentos são estimativas
 # informadas pelo cliente. Sem preço, de propósito: o valor sai pelo WhatsApp.
+# Sem descrição do fabricante, a pedido do cliente. Fotos enviadas por ele.
 COLAS = [
-  dict(nome="Quimicolla 700 g", rendimento="3 a 5 m²"),
-  dict(nome="Quimicolla 2,8 kg", rendimento="20 a 30 m²"),
-  dict(nome="Quimicolla 14 kg", rendimento="60 a 100 m²"),
+  dict(nome="Quimicolla 700 g", rendimento="3 a 5 m²", foto="cola-700g"),
+  dict(nome="Quimicolla 2,8 kg", rendimento="20 a 30 m²", foto="cola-2-8kg"),
+  dict(nome="Quimicolla 14 kg", rendimento="60 a 100 m²", foto="cola-14kg"),
 ]
 
 # Depoimentos reais entram aqui quando existirem; a seção os mostra

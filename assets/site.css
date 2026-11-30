@@ -680,3 +680,9 @@ main > .beneficios{background:var(--grad-floresta)}
 @media (max-width:900px){ .razoes{grid-template-columns:repeat(2,1fr)} }
 @media (max-width:560px){ .razoes{grid-template-columns:1fr} }
 .institucional{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+
+/* fotos das embalagens de cola: fundo branco do fabricante, também no tema escuro */
+.cola-foto{background:#fff; border-radius:14px; overflow:hidden; position:relative; z-index:1}
+.cola-foto .foto-real{border-radius:0; object-fit:contain}
+.cola h3{position:relative; z-index:1}
+.cola .rend{position:relative; z-index:1}

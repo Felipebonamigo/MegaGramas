@@ -209,15 +209,13 @@ acessibilidade nos dois temas.
 
 **Ainda falta**
 
-- [ ] **Fotos de fibra de 4 linhas:** Mega Econômica 10mm, Mega Decor 12mm,
-      Mega Natural Garden 20mm e Mega Color 12mm usam hoje um painel de cor com
-      a altura, não foto. As outras três usam os closes existentes
-      (`fibra-12mm` → Mega Plus 12mm, `fibra-20mm` → Mega Plus+ 20mm e
-      `fibra-real30` → Mega Natural Garden+ 32mm) — **o cliente precisa confirmar
-      que cada close corresponde a essa linha**.
-- [ ] **Imagens e texto oficial das colas Quimicolla:** a seção usa só o nome e
-      os rendimentos informados; falta a descrição do fabricante e as fotos
-      das embalagens.
+- [ ] **Foto de fibra da Mega Natural Garden 20mm.** O cliente pediu que as
+      linhas Natural usem foto que respeite tons e altura, e só existe a da
+      Natural Garden+ 32mm. Até chegar, o card mostra o painel de cor. A Mega
+      Color 12mm também usa painel (azul, preto e vermelho).
+      Decididas pelo cliente em 30/11: Decor 12mm e Plus 12mm compartilham o
+      close de 12 mm; a Econômica 10mm usa esse mesmo close como foto
+      ilustrativa, com legenda dizendo isso.
 - [ ] **Depoimentos reais:** com autorização de quem falou, entram em
       `DEPOIMENTOS` (`dados.py`) e a seção troca sozinha o bloco institucional
       por eles. Nota de avaliação só se for medida.
@@ -227,7 +225,8 @@ acessibilidade nos dois temas.
 - [ ] **Grama esportiva:** em desenvolvimento. Decidir se ganha um "em breve".
 
 Publicadas: hero, 4 cards de ambiente, 3 closes de fibra, 2 instalações com
-metragem e os 13 pares de antes e depois.
+metragem, os 13 pares de antes e depois e as 3 embalagens Quimicolla (sem
+descrição do fabricante, a pedido do cliente).
 
 **Depois de publicar**
 
