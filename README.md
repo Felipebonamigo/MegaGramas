@@ -257,6 +257,14 @@ guardada em `deploy/` para o caso de o site mudar de servidor.
 Nada a fazer: um timer do systemd verifica a cada 5 minutos se há commit novo
 na `main` e publica sozinho. Um merge na `main` chega ao ar em até 5 minutos.
 
+A configuração do Caddy (`deploy/megagramas.caddy`) também se atualiza
+sozinha, mas só se estiver instalada em `/etc/caddy/conf.d/megagramas.caddy`.
+O script copia a versão do repositório, valida o Caddyfile inteiro e só então
+recarrega. Se a validação ou o reload falhar, o arquivo anterior volta, o
+erro fica no journal e essa versão não é tentada de novo até mudar. Como o
+script lê a si mesmo antes de atualizar o repositório, uma mudança no Caddy
+entra no ar no segundo ciclo do timer depois do merge (até ~10 minutos).
+
 Para forçar na hora:
 
 ```
