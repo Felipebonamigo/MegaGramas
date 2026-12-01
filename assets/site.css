@@ -732,3 +732,84 @@ footer .fim{border-top:1px solid rgba(255,255,255,.15); margin-top:34px; padding
   .eyebrow::after{width:40px}
   .cab-centro .eyebrow::before{width:40px}
 }
+
+/* =====================================================================
+   Ajustes de dez/2026: logo oficial, painéis, latas e uma rolagem contínua.
+   ===================================================================== */
+
+/* logo oficial (imagem com o slogan) */
+.logo img{display:block; width:auto; max-width:100%}
+.topo .wrap{height:92px}
+.marca-rodape{display:inline-flex; background:#fff; border-radius:16px; padding:10px 16px; margin-bottom:18px; box-shadow:0 8px 20px -12px rgba(0,0,0,.5)}
+@media (max-width: 560px){ .topo .logo img{height:44px!important} .topo .wrap{height:76px} }
+@media (max-width: 380px){ .topo .logo img{height:38px!important} }
+
+/* Instagram */
+.insta{display:inline-flex; align-items:center; gap:10px; text-decoration:none; margin-top:16px; color:#fff; font-size:.95rem}
+.insta .ico{width:26px; height:26px; color:var(--lima); flex:none}
+.insta strong{color:var(--lima)}
+.insta:hover span{text-decoration:underline}
+.insta-final{margin-top:14px; padding-left:22px; color:#DCEBD4}
+
+/* ---- rolagem contínua: as seções não têm mais fundo próprio nem ondas
+   entre elas; o fundo é um só, e as faixas de destaque entram e saem em
+   degradê, sem borda. As decorações de grama nos cantos saíram. ---- */
+body{background:var(--papel)}
+.sec-aplic, .sec-razoes, .sec-modelos, .sec-ad, .calc, .sec-passos, .sec-confianca,
+.sec-dif, .sec-formas, .sec-colas, .sec-faq{
+  background:transparent; padding-block:clamp(56px,7vw,92px)}
+.sec-razoes, .sec-ad, .sec-passos, .sec-formas{
+  background:linear-gradient(180deg, var(--papel) 0%, #F0F5E9 16%, #F0F5E9 84%, var(--papel) 100%)}
+.sec-colas{background:linear-gradient(180deg, var(--papel) 0%, #F7F1E8 18%, #F3F6EC 82%, var(--papel) 100%)}
+.sec-aplic{padding-bottom:0}
+.sec-faq{border-bottom:0}
+.hero{background:linear-gradient(180deg, #FBFAF5 0%, #FBFAF5 100%)}
+.cab{margin-bottom:clamp(28px,3.5vw,42px)}
+
+/* a faixa verde das aplicações termina em curva, como começa */
+.faixa-verde{border-radius:50% 50% 50% 50% / 46px 46px 46px 46px; margin-bottom:clamp(10px,2vw,24px);
+  box-shadow:inset 0 3px 0 var(--lima), inset 0 -3px 0 rgba(143,220,19,.5)}
+
+/* a chamada final sobe em arco sobre o fundo claro */
+.final{border-radius:50% 50% 0 0 / 64px 64px 0 0; margin-top:clamp(10px,2vw,24px)}
+footer{border-top:0}
+.final + footer, main + footer{margin-top:0}
+
+/* ---- aplicações: a foto preenche a moldura inclinada inteira ---- */
+.ap-paineis{display:flex; gap:0; height:440px; padding:0; filter:drop-shadow(0 18px 24px rgba(6,40,18,.22))}
+.ap-painel{position:relative; flex:1; margin:0 -3.2% 0 0; border:0; border-radius:0; box-shadow:none; transform:none;
+  background:#fff; padding:5px; overflow:visible;
+  clip-path:polygon(18% 0, 100% 0, 82% 100%, 0 100%)}
+.ap-painel:last-child{margin-right:0}
+.ap-painel picture{display:block; height:100%}
+.ap-painel .foto-real{width:100%; height:100%; object-fit:cover; transform:none; border-radius:0;
+  clip-path:polygon(18% 0, 100% 0, 82% 100%, 0 100%)}
+.ap-painel figcaption{transform:none; left:9%; right:24%; bottom:22px; gap:7px; padding:8px 10px;
+  font-size:.74rem; line-height:1.15; border-radius:14px; justify-content:flex-start}
+.ap-painel figcaption .ico{width:20px; height:20px}
+.ap-painel figcaption span{min-width:0; overflow-wrap:break-word; hyphens:auto}
+@media (max-width: 1000px){
+  .ap-paineis{display:grid; grid-template-columns:repeat(2,1fr); height:auto; gap:14px; filter:none}
+  .ap-painel{margin:0; padding:0; clip-path:none; border-radius:20px; overflow:hidden; border:4px solid #fff; box-shadow:var(--sombra)}
+  .ap-painel .foto-real{clip-path:none; aspect-ratio:4/3.4}
+  .ap-painel figcaption{left:8px; right:8px; bottom:10px}
+}
+
+/* ---- latas: PNG com transparência, sem truque de mistura de cor ---- */
+.cola .foto-real{mix-blend-mode:normal; background:transparent; object-fit:contain; border-radius:0; height:auto; aspect-ratio:auto}
+.colas-fotos{background:radial-gradient(60% 70% at 60% 45%, rgba(143,220,19,.18) 0%, rgba(143,220,19,0) 70%); padding:30px 10px 10px}
+.cola-0 .foto-real{width:clamp(110px,12vw,160px)}
+.cola-1 .foto-real{width:clamp(130px,14.5vw,195px)}
+.cola-2 .foto-real{width:clamp(150px,17vw,230px)}
+@media (max-width: 620px){
+  .cola-0 .foto-real{width:22vw} .cola-1 .foto-real{width:26vw} .cola-2 .foto-real{width:30vw}
+}
+.ap-painel figcaption span{hyphens:manual}
+.foto-real.foto-cta{
+  -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 24%), linear-gradient(180deg, transparent 0, #000 22%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg, transparent 0, #000 24%), linear-gradient(180deg, transparent 0, #000 22%);
+  mask-composite:intersect}
+@media (max-width: 900px){
+  .foto-real.foto-cta{-webkit-mask-image:linear-gradient(180deg, transparent 0, #000 20%); mask-image:linear-gradient(180deg, transparent 0, #000 20%)}
+}
