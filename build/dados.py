@@ -3,7 +3,9 @@
 
 SITE = "https://megagramas.com.br"
 MARCA = "Mega Gramas"
-SLOGAN = "Naturalmente mais possibilidades"
+SLOGAN = "Mais verde, mais possibilidades"   # o da logo oficial (dez/2026)
+INSTAGRAM = "https://www.instagram.com/megagramas/"
+INSTAGRAM_USUARIO = "@megagramas"
 ANOS = 12
 
 RAZAO_SOCIAL = "MAURICIO GOULART CORREA - ME"
@@ -74,8 +76,8 @@ PERGUNTAS = [
 # 12, 20 e 32 mm. Decor 12mm e Plus 12mm usam a mesma foto, porque as fibras
 # são visualmente semelhantes. Nas verdes convencionais a diferença é a altura,
 # então a Econômica 10mm usa o close de 12 mm marcado como ilustrativo
-# (foto_altura diz a altura real da foto). As linhas Natural pedem foto que
-# respeite tons e altura: a Natural Garden 20mm segue sem foto até existir uma.
+# (foto_altura diz a altura real da foto). Natural Garden 20mm e Color 12mm
+# ganharam foto própria, enviada pelo cliente em dez/2026.
 # foto=None => o card mostra a amostra de cor da linha.
 MODELOS = [
  dict(
@@ -133,7 +135,7 @@ MODELOS = [
   slug="mega-natural-garden-20mm", resumo="Aparência mais realista, com dois tons de verde e fibras marrons que simulam a grama natural.",
   usos=[('grama', 'Jardins e quintais'), ('piscina', 'Bordas de piscinas'), ('folha', 'Projetos paisagísticos')], nome="Mega Natural Garden 20mm", altura="20mm",
   linha="Linha Natural", indicacao="Ambientes internos e externos",
-  foto=None, cores=["#3C8F2B", "#6DBF3E", "#A98B5B"],
+  foto="fibra-natural20", cores=["#3C8F2B", "#6DBF3E", "#A98B5B"],
   texto=["A Mega Natural Garden 20mm é uma linha de grama sintética que combina beleza, sofisticação e naturalidade, proporcionando um visual realista para diferentes ambientes.",
          "Com fibras de 20mm de altura, apresenta uma combinação de dois tons de verde e fibras marrons que simulam a grama natural seca, criando um efeito mais autêntico e um acabamento diferenciado.",
          "Ideal para jardins, quintais, varandas, áreas de lazer e bordas de piscinas, é uma excelente escolha para quem deseja transformar espaços com a beleza da grama natural e a praticidade da grama sintética."],
@@ -159,7 +161,7 @@ MODELOS = [
   slug="mega-color-12mm", resumo="Mais cores, criatividade e personalidade para ambientes modernos e diferenciados.",
   usos=[('loja', 'Lojas e vitrines'), ('calendario', 'Eventos e cenários'), ('paleta', 'Projetos personalizados')], nome="Mega Color 12mm", altura="12mm",
   linha="Linha Colorida", indicacao="Ambientes decorativos e projetos personalizados",
-  foto=None, cores=["#1F5FBF", "#1A1A1A", "#C62828"], cores_nomes="Azul, preto e vermelho",
+  foto="fibra-color12", cores=["#1F5FBF", "#1A1A1A", "#C62828"], cores_nomes="Azul, preto e vermelho",
   texto=["A Mega Color 12mm é uma linha de grama sintética desenvolvida para quem busca criatividade, estilo e personalidade na decoração de diferentes ambientes.",
          "Com fibras de 12mm de altura, está disponível nas cores azul, preto e vermelho, oferecendo diversas possibilidades para transformar espaços com um visual moderno, marcante e diferenciado.",
          "Ideal para ambientes comerciais, vitrines, eventos, cenários, espaços recreativos e projetos decorativos, é uma excelente escolha para quem deseja sair do tradicional e criar ambientes únicos e personalizados."],
@@ -180,9 +182,9 @@ ROLO_COMPRIMENTO = 25
 # informadas pelo cliente. Sem preço, de propósito: o valor sai pelo WhatsApp.
 # Sem descrição do fabricante, a pedido do cliente. Fotos enviadas por ele.
 COLAS = [
-  dict(nome="Quimicolla 700 g", rendimento="3 a 5 m²", foto="cola-700g"),
-  dict(nome="Quimicolla 2,8 kg", rendimento="20 a 30 m²", foto="cola-2-8kg"),
-  dict(nome="Quimicolla 14 kg", rendimento="60 a 100 m²", foto="cola-14kg"),
+  dict(nome="Quimicolla 700 g", rendimento="3 a 5 m²", foto="cola-700g", ext="png"),
+  dict(nome="Quimicolla 2,8 kg", rendimento="20 a 30 m²", foto="cola-2-8kg", ext="png"),
+  dict(nome="Quimicolla 14 kg", rendimento="60 a 100 m²", foto="cola-14kg", ext="png"),
 ]
 
 # Depoimentos reais entram aqui quando existirem; a seção os mostra

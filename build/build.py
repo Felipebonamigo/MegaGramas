@@ -16,7 +16,7 @@ sys.path.insert(0, AQUI)
 from icones import icone
 from dados import (SITE, MARCA, SLOGAN, ANOS, NAV, GRUPOS_FAQ, PERGUNTAS, MODELOS,
                    APLICACOES_HOME, APLICACOES_TEXTO, PRAZOS, PRECO_MINIMO, RAZAO_SOCIAL, NOME_FANTASIA, ANTES_DEPOIS,
-                   CNPJ, EMAIL, WHATSAPP_EXIBIDO, COLAS, DEPOIMENTOS, NUMERO_CLIENTES, INSTITUCIONAL)
+                   CNPJ, EMAIL, WHATSAPP_EXIBIDO, INSTAGRAM, INSTAGRAM_USUARIO, COLAS, DEPOIMENTOS, NUMERO_CLIENTES, INSTITUCIONAL)
 
 
 ZAP_SVG = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
@@ -35,21 +35,14 @@ HOME_CORPO = HOME_CORPO.replace('{{ZAP}}', ZAP_SVG)
 BLOCO_CALC = re.search(r'<!--CALC:INICIO-->(.*?)<!--CALC:FIM-->', HOME_CORPO, re.S).group(1)
 
 
-def logo(base, altura, classe='', por_tema=True):
-    """A folha da logo como imagem, e o nome em tipografia, em duas linhas como
-    na marca do cliente, com o slogan embaixo. O site tem só o tema claro (a
-    referência aprovada é clara), então a folha usa sempre a variante clara;
-    no rodapé verde-escuro, a variante escura."""
-    c, d = f'{base}assets/logo/marca-claro', f'{base}assets/logo/marca-escuro'
-    if por_tema:
-        fontes, src = f'<source srcset="{c}.webp" type="image/webp">', f'{c}.png'
-    else:
-        fontes, src = f'<source srcset="{d}.webp" type="image/webp">', f'{d}.png'
-    return (f'<picture>{fontes}'
-            f'<img src="{src}" alt="" width="123" height="120" style="height:{altura}">'
-            f'</picture>'
-            f'<span class="marca-nome {classe}"><span class="l1">MEGA</span><span class="l2">GRAMAS</span>'
-            f'<span class="l3">Naturalmente mais possibilidades</span></span>')
+def logo(base, altura, classe=''):
+    """A logo oficial do cliente (dez/2026), com o slogan, como imagem.
+    No rodapé verde-escuro ela vai sobre uma placa clara (classe), porque o
+    slogan é escuro e foi desenhado para fundo branco."""
+    l = f'{base}assets/logo/logo-oficial'
+    return (f'<picture class="logo {classe}"><source srcset="{l}.webp" type="image/webp">'
+            f'<img src="{l}.png" alt="Mega Gramas — {SLOGAN}" width="900" height="272" style="height:{altura}; width:auto">'
+            f'</picture>')
 
 
 ONDA = ('<svg class="onda" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">'
@@ -71,11 +64,12 @@ def galeria_antes_depois(base, limite=None):
         for par in ANTES_DEPOIS[:limite]) + '</div>'
 
 
-def foto_real(base, nome, alt, classe="foto-4x3", larg=900, altura=675):
-    """Foto real do cliente: WebP na frente, JPEG atrás, carregamento preguiçoso."""
+def foto_real(base, nome, alt, classe="foto-4x3", larg=900, altura=675, ext="jpg"):
+    """Foto real do cliente: WebP na frente, JPEG (ou PNG, quando há
+    transparência) atrás, carregamento preguiçoso."""
     return (f'<picture>'
             f'<source srcset="{base}assets/fotos/{nome}.webp" type="image/webp">'
-            f'<img class="{classe} foto-real" src="{base}assets/fotos/{nome}.jpg" '
+            f'<img class="{classe} foto-real" src="{base}assets/fotos/{nome}.{ext}" '
             f'alt="{alt}" loading="lazy" decoding="async" width="{larg}" height="{altura}">'
             f'</picture>')
 
@@ -91,7 +85,7 @@ def cabecalho(base, atual):
         itens.append(f'<a href="{base}{destino}"{marca}>{rotulo}</a>')
     return f'''<header class="topo">
   <div class="wrap">
-    <a class="marca" href="{base}index.html" aria-label="Mega Gramas, página inicial">{logo(base, '46px')}</a>
+    <a class="marca" href="{base}index.html">{logo(base, '58px')}</a>
     <nav aria-label="Principal">{''.join(itens)}</nav>
     <a class="btn btn-zap" href="#" data-zap="topo" aria-label="Solicitar orçamento pelo WhatsApp">{ZAP_SVG}<span>Orçamentos</span></a>
   </div>
@@ -104,11 +98,12 @@ def rodape(base):
     return f'''<footer>
   <div class="wrap">
     <div>
-      <a class="marca" href="{base}index.html" style="margin-bottom:16px" aria-label="MegaGramas, página inicial">{logo(base, '44px', classe='marca-nome-rodape', por_tema=False)}</a>
+      <a class="marca marca-rodape" href="{base}index.html">{logo(base, '52px')}</a>
       <p style="max-width:34ch">{SLOGAN}. Grama sintética para residências, empresas, playgrounds e áreas de lazer.</p>
+      <a class="insta" href="{INSTAGRAM}" target="_blank" rel="noopener">{icone('instagram')}<span>Siga no Instagram <strong>{INSTAGRAM_USUARIO}</strong></span></a>
     </div>
     <div><h4>Linhas</h4><ul>{modelos}</ul></div>
-    <div><h4>Navegar</h4><ul>{nav}<li><a href="{base}politica-de-privacidade/index.html">Política de privacidade</a></li></ul></div>
+    <div><h4>Navegar</h4><ul>{nav}<li><a href="{base}politica-de-privacidade/index.html">Política de privacidade</a></li><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></li></ul></div>
   </div>
   <div class="wrap fim">
     <span>megagramas.com.br</span>
@@ -221,7 +216,8 @@ LD_NEGOCIO = {
   "areaServed": {"@type": "Country", "name": "Brasil"}, "foundingDate": "2014",
   "knowsAbout": ["Grama sintética", "Grama sintética decorativa",
                  "Grama sintética para playground", "Instalação de grama sintética"],
-  # TODO: telephone, address, geo, openingHours e sameAs quando o cliente informar
+  "sameAs": [INSTAGRAM],
+  # TODO: telephone, address, geo e openingHours quando o cliente informar
 }
 
 URLS = []
@@ -300,7 +296,7 @@ def prova_html():
 def colas_html():
     fotos = ''.join(
         f'<figure class="cola cola-{n}">'
-        + foto_real('{{BASE}}', c['foto'], f'Embalagem da cola de contato {c["nome"]}', 'foto-1x1', 600, 600)
+        + foto_real('{{BASE}}', c['foto'], f'Embalagem da cola de contato {c["nome"]}', 'foto-lata', 420, 560, c.get('ext', 'jpg'))
         + f'<figcaption>{c["nome"].replace("Quimicolla ", "")}</figcaption></figure>'
         for n, c in enumerate(COLAS))
     rend = ''.join(
@@ -363,7 +359,8 @@ def gerar_home():
     corpo = corpo.replace('{{PROVA}}', prova_html())
     corpo = corpo.replace('{{COLAS}}', colas_html())
     corpo = corpo.replace('{{PRAZOS}}', prazos_html())
-    corpo = corpo.replace('{{ONDA}}', ONDA)
+    corpo = corpo.replace('{{ONDA}}', '')
+    corpo = corpo.replace('{{INSTAGRAM}}', INSTAGRAM).replace('{{INSTAGRAM_USUARIO}}', INSTAGRAM_USUARIO)
     for n, alt in enumerate(PASSOS_ALT, 1):
         corpo = corpo.replace(f'{{{{PASSO:{n}}}}}',
           f'<div class="passo-foto">{foto_real("{{BASE}}", f"passo-{n}", alt, "foto-passo", 250, 226)}'

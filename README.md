@@ -215,13 +215,12 @@ acessibilidade nos dois temas.
 
 **Ainda falta**
 
-- [ ] **Foto de fibra da Mega Natural Garden 20mm.** O cliente pediu que as
-      linhas Natural usem foto que respeite tons e altura, e só existe a da
-      Natural Garden+ 32mm. Até chegar, o card mostra o painel de cor. A Mega
-      Color 12mm também usa painel (azul, preto e vermelho).
-      Decididas pelo cliente em 30/11: Decor 12mm e Plus 12mm compartilham o
-      close de 12 mm; a Econômica 10mm usa esse mesmo close como foto
-      ilustrativa, com legenda dizendo isso.
+- [x] **Fotos de fibra:** todas as 7 linhas têm foto (Natural Garden 20mm e
+      Color 12mm chegaram em dez/2026). A Econômica 10mm usa o close de 12 mm,
+      com legenda de foto ilustrativa.
+- [x] **Logo oficial e slogan "Mais verde, mais possibilidades"** (dez/2026),
+      em `assets/logo/logo-oficial.*`. Instagram `@megagramas` no rodapé, no
+      CTA final e no `sameAs` do JSON-LD.
 - [ ] **Depoimentos reais:** com autorização de quem falou, entram em
       `DEPOIMENTOS` (`dados.py`) e a seção troca sozinha o bloco institucional
       por eles. Nota de avaliação só se for medida.
