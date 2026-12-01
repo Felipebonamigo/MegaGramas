@@ -87,6 +87,7 @@ def cabecalho(base, atual):
   <div class="wrap">
     <a class="marca" href="{base}index.html">{logo(base, '58px')}</a>
     <nav aria-label="Principal">{''.join(itens)}</nav>
+    <a class="topo-insta" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram da Mega Gramas ({INSTAGRAM_USUARIO})">{icone('instagram')}<span>{INSTAGRAM_USUARIO}</span></a>
     <a class="btn btn-zap" href="#" data-zap="topo" aria-label="Solicitar orçamento pelo WhatsApp">{ZAP_SVG}<span>Orçamentos</span></a>
   </div>
 </header>'''
@@ -109,6 +110,7 @@ def rodape(base):
     <span>megagramas.com.br</span>
     <span>&copy; 2026 {MARCA}</span>
     <span>{SLOGAN}</span>
+    <span class="grupo">Uma empresa <a href="https://www.camaelasticars.com.br" target="_blank" rel="noopener">Cama Elástica RS</a> &middot; <a href="https://www.camaelasticars.com.br" target="_blank" rel="noopener">www.camaelasticars.com.br</a></span>
   </div>
 </footer>'''
 
