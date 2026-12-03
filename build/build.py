@@ -16,7 +16,7 @@ sys.path.insert(0, AQUI)
 from icones import icone
 from dados import (SITE, MARCA, SLOGAN, ANOS, NAV, GRUPOS_FAQ, PERGUNTAS, MODELOS,
                    APLICACOES_HOME, APLICACOES_TEXTO, PRAZOS, PRECO_MINIMO, RAZAO_SOCIAL, NOME_FANTASIA, ANTES_DEPOIS,
-                   CNPJ, EMAIL, WHATSAPP_EXIBIDO, INSTAGRAM, INSTAGRAM_USUARIO, COLAS, DEPOIMENTOS, NUMERO_CLIENTES, INSTITUCIONAL)
+                   CNPJ, EMAIL, WHATSAPP_EXIBIDO, INSTAGRAM, INSTAGRAM_USUARIO, GOOGLE_ADS_ID, COLAS, DEPOIMENTOS, NUMERO_CLIENTES, INSTITUCIONAL)
 
 
 ZAP_SVG = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
@@ -104,7 +104,7 @@ def rodape(base):
       <a class="insta" href="{INSTAGRAM}" target="_blank" rel="noopener">{icone('instagram')}<span>Siga no Instagram <strong>{INSTAGRAM_USUARIO}</strong></span></a>
     </div>
     <div><h4>Linhas</h4><ul>{modelos}</ul></div>
-    <div><h4>Navegar</h4><ul>{nav}<li><a href="{base}politica-de-privacidade/index.html">Política de privacidade</a></li><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+    <div><h4>Navegar</h4><ul>{nav}<li><a href="{base}politica-de-privacidade/index.html">Política de privacidade</a></li><li><button type="button" class="link-cookies" data-abrir-cookies>Preferências de cookies</button></li><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></li></ul></div>
   </div>
   <div class="wrap fim">
     <span>megagramas.com.br</span>
@@ -115,12 +115,38 @@ def rodape(base):
 </footer>'''
 
 
+# Tag do Google Ads com o Modo de Consentimento v2. O consentimento padrão é
+# "negado" e só vira "concedido" quando a pessoa aceita no aviso de cookies
+# (escolha guardada em localStorage, chave mg-consentimento). A URL correta é
+# gtag/js — a que veio do painel (gtm.js) é a do Tag Manager e não carrega um ID
+# AW-. E sem gtag('config', ...) a tag carregaria sem medir nada.
+TAG_GOOGLE = f'''<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  (function(){{
+    var c = null; try {{ c = localStorage.getItem("mg-consentimento"); }} catch(e) {{}}
+    var v = c === "sim" ? "granted" : "denied";
+    gtag("consent", "default", {{ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v}});
+  }})();
+  gtag("js", new Date());
+  gtag("config", "{GOOGLE_ADS_ID}");
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={GOOGLE_ADS_ID}"></script>'''
+
+
 FAB_TOAST = f'''<button class="fab" id="fab" aria-label="Falar no WhatsApp">
   <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{ZAP_SVG.split('>',1)[1].rsplit('</svg>',1)[0]}</svg>
 </button>
 <div class="toast" id="toast" hidden>
   <div class="t">Botão em modo demonstração — mensagem que será enviada</div>
   <div class="m" id="toast-msg"></div>
+</div>
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies do Google para medir os resultados dos nossos anúncios. Você pode aceitar ou recusar; o site funciona igual nos dois casos. <a href="{{{{BASE}}}}politica-de-privacidade/index.html#cookies">Saiba mais</a>.</p>
+  <div class="cookies-botoes">
+    <button type="button" class="btn btn-linha btn-pequeno" data-consentimento="nao">Recusar</button>
+    <button type="button" class="btn btn-zap btn-pequeno" data-consentimento="sim">Aceitar</button>
+  </div>
 </div>'''
 
 
@@ -159,6 +185,7 @@ def pagina(caminho, titulo, desc, corpo, atual, jsonlds=(), base=None, arquivo=N
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+{TAG_GOOGLE}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{titulo} | {MARCA}</title>
 <meta name="description" content="{desc}">
@@ -633,7 +660,7 @@ def gerar_privacidade():
 <section>
   <div class="wrap-s">
     <div class="prosa">
-      <p class="atualizado">Última atualização: 10 de outubro de 2026</p>
+      <p class="atualizado">Última atualização: 3 de dezembro de 2026</p>
 
       <p>A {MARCA} é uma marca comercial operada por {RAZAO_SOCIAL}, nome fantasia
       {NOME_FANTASIA}, inscrita no CNPJ nº {CNPJ}, responsável pelo tratamento dos dados
@@ -645,10 +672,22 @@ def gerar_privacidade():
       — o conteúdo que você mesmo decide enviar.</p>
       <p>A calculadora de metragem funciona inteiramente no seu navegador: as medidas que
       você digita não são enviadas para nós, a não ser que você mesmo as mande pelo WhatsApp.</p>
-      <p>Este site não possui formulário de cadastro, não realiza compras ou pagamentos e
-      não utiliza ferramentas de análise de audiência ou de publicidade. Caso isso mude,
-      esta política será atualizada antes da ativação, com o respectivo painel de
-      preferências de cookies.</p>
+      <p>Este site não possui formulário de cadastro e não realiza compras ou pagamentos.</p>
+
+      <h3 id="cookies">Cookies e publicidade</h3>
+      <p>Usamos a tag do Google Ads, ferramenta de publicidade do Google, para medir os
+      resultados dos nossos anúncios — por exemplo, saber se uma visita veio de um anúncio
+      e se terminou em contato pelo WhatsApp.</p>
+      <p>Na primeira visita, um aviso pede a sua escolha. Enquanto você não aceitar, o
+      Google não grava cookies de publicidade no seu navegador e recebe apenas sinais
+      sem cookies, sem identificar você. Se aceitar, o Google pode usar cookies para medir
+      conversões e para a personalização de anúncios, conforme a
+      <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">política de publicidade do Google</a>.</p>
+      <p>Você pode mudar a escolha a qualquer momento pelo link “Preferências de cookies”,
+      no rodapé de todas as páginas, ou apagando os dados do site no seu navegador.
+      Recusar não muda nada no funcionamento do site.</p>
+      <p>Não usamos Google Analytics nem o Pixel da Meta. Se isso mudar, esta política será
+      atualizada no mesmo dia.</p>
 
       <h2>2. Como utilizamos seus dados</h2>
       <p>Utilizamos os dados para responder dúvidas, preparar orçamentos, atender
@@ -661,7 +700,8 @@ def gerar_privacidade():
       <h2>3. Compartilhamento de informações</h2>
       <p>Os dados podem ser tratados por fornecedores que apoiam o funcionamento do site, a
       hospedagem e o serviço de e-mail. O WhatsApp, operado pela Meta, trata as conversas
-      conforme a política da própria plataforma.</p>
+      conforme a política da própria plataforma. O Google trata os dados de navegação
+      descritos em “Cookies e publicidade”, conforme a política dele.</p>
       <p>Caso o atendimento resulte em uma contratação, informações necessárias também
       poderão ser compartilhadas com prestadores envolvidos na entrega ou na instalação.
       Dados poderão ser fornecidos a autoridades quando houver obrigação legal.</p>

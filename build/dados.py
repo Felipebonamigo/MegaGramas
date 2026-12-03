@@ -5,6 +5,12 @@ SITE = "https://megagramas.com.br"
 MARCA = "Mega Gramas"
 SLOGAN = "Mais verde, mais possibilidades"   # o da logo oficial (dez/2026)
 INSTAGRAM = "https://www.instagram.com/megagramas/"
+
+# Tag do Google Ads (enviada pelo cliente em 03/12/2026). Roda com o Modo de
+# Consentimento: até a pessoa aceitar no aviso de cookies, o Google não grava
+# cookies de publicidade. Se instalarem GA4 ou o Pixel da Meta, a política de
+# privacidade precisa ser atualizada no mesmo dia.
+GOOGLE_ADS_ID = "AW-985096050"
 INSTAGRAM_USUARIO = "@megagramas"
 ANOS = 12
 

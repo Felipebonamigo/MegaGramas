@@ -854,3 +854,14 @@ main > section:not(:first-child):not(.final)::before{content:""; position:absolu
 /* rodapé: empresa do grupo */
 footer .fim .grupo a{color:#fff; text-decoration:underline; text-underline-offset:3px}
 footer .fim .grupo a:hover{color:var(--lima)}
+
+/* aviso de cookies */
+.cookies{position:fixed; left:16px; bottom:calc(16px + env(safe-area-inset-bottom, 0px)); z-index:55; width:min(460px, calc(100% - 96px));
+  background:#fff; color:var(--ink); border:1px solid var(--linha-forte); border-radius:18px; padding:16px 18px; box-shadow:var(--sombra-alta)}
+.cookies p{font-size:.9rem; color:var(--ink-2); line-height:1.5}
+.cookies a{color:var(--verde-texto); font-weight:700}
+.cookies-botoes{display:flex; gap:10px; justify-content:flex-end; margin-top:12px}
+.cookies .btn-pequeno{padding:9px 18px; font-size:.9rem}
+@media (max-width: 520px){ .cookies{left:10px; right:10px; width:auto; bottom:calc(84px + env(safe-area-inset-bottom, 0px))} }
+.link-cookies{background:none; border:0; padding:0; color:inherit; font:inherit; cursor:pointer; text-align:left}
+.link-cookies:hover{color:#fff; text-decoration:underline}

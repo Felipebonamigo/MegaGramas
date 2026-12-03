@@ -235,12 +235,15 @@ descrição do fabricante, a pedido do cliente).
 
 **Depois de publicar**
 
+- [x] **Tag do Google Ads `AW-985096050`** (03/12/2026), em todas as páginas,
+      com o Modo de Consentimento v2: o padrão é negado e só vira concedido
+      quando a pessoa aceita no aviso de cookies (link "Preferências de cookies"
+      no rodapé para mudar). A política de privacidade foi atualizada no mesmo
+      dia. O `verifica.js` aceita só os domínios do Google como terceiros e
+      simula a tag nos testes.
 - [ ] GA4 e Meta Pixel. No dia em que entrarem, a política de privacidade
-      precisa voltar a descrever cookies, Google Analytics e Pixel — o texto
-      original do cliente já traz esses parágrafos prontos. Hoje a política
-      descreve o site como ele é: atendimento por WhatsApp, sem formulário,
-      sem analytics.
-- [ ] Conversão do Google Ads no clique de cada botão de WhatsApp — cada botão
+      precisa ser atualizada de novo (hoje ela diz que não usamos nenhum dos dois).
+- [ ] Conversão do Google Ads no clique de cada botão de WhatsApp (falta o rótulo de conversão, que vem do painel do Google Ads) — cada botão
       já envia uma mensagem diferente (`MENSAGENS` no script), então dá para
       saber qual seção gerou o contato mesmo sem ferramenta de analytics.
 - [ ] Páginas por cidade, que é o que faz o site ranquear em busca local.
