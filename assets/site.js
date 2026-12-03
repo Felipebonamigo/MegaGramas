@@ -279,6 +279,31 @@
     calcular();
   }
 
+  /* ===== aviso de cookies (Modo de Consentimento do Google) =====
+     O consentimento padrão, negado, é definido no <head>, antes da tag. Aqui
+     só se mostra o aviso e se aplica a escolha. */
+  var CHAVE_CONSENT = "mg-consentimento";
+  function lerConsent(){ try{ return localStorage.getItem(CHAVE_CONSENT); }catch(e){ return null; } }
+  function aplicarConsent(sim){
+    var v = sim ? "granted" : "denied";
+    try{ localStorage.setItem(CHAVE_CONSENT, sim ? "sim" : "nao"); }catch(e){}
+    if (typeof window.gtag === "function"){
+      window.gtag("consent", "update", {ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v});
+    }
+    if (el("cookies")) el("cookies").hidden = true;
+  }
+  if (el("cookies")){
+    if (!lerConsent()) el("cookies").hidden = false;
+    el("cookies").addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest("[data-consentimento]") : null;
+      if (b) aplicarConsent(b.getAttribute("data-consentimento") === "sim");
+    });
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-abrir-cookies]") : null;
+    if (b && el("cookies")){ el("cookies").hidden = false; var f = el("cookies").querySelector("button"); if (f) f.focus(); }
+  });
+
   /* nota de revisão aberta na primeira visita */
   try{
     if (el("notas-revisao") && !localStorage.getItem("mg-notas-vistas")){

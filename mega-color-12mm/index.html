@@ -2,6 +2,18 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var c = null; try { c = localStorage.getItem("mg-consentimento"); } catch(e) {}
+    var v = c === "sim" ? "granted" : "denied";
+    gtag("consent", "default", {ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v});
+  })();
+  gtag("js", new Date());
+  gtag("config", "AW-985096050");
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-985096050"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mega Color 12mm — Grama Sintética | Mega Gramas</title>
 <meta name="description" content="A Mega Color 12mm é uma linha de grama sintética desenvolvida para quem busca criatividade, estilo e personalidade na decoração de diferentes ambientes. Consulte o valor e peça orientação pelo WhatsApp.">
@@ -237,7 +249,7 @@
       <a class="insta" href="https://www.instagram.com/megagramas/" target="_blank" rel="noopener"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.3 6.7h.01"/></svg><span>Siga no Instagram <strong>@megagramas</strong></span></a>
     </div>
     <div><h4>Linhas</h4><ul><li><a href="../mega-economica-10mm/index.html">Mega Econômica 10mm</a></li><li><a href="../mega-decor-12mm/index.html">Mega Decor 12mm</a></li><li><a href="../mega-plus-12mm/index.html">Mega Plus 12mm</a></li><li><a href="../mega-plus-mais-20mm/index.html">Mega Plus+ 20mm</a></li><li><a href="../mega-natural-garden-20mm/index.html">Mega Natural Garden 20mm</a></li><li><a href="../mega-natural-garden-mais-32mm/index.html">Mega Natural Garden+ 32mm</a></li><li><a href="../mega-color-12mm/index.html">Mega Color 12mm</a></li></ul></div>
-    <div><h4>Navegar</h4><ul><li><a href="../index.html">Início</a></li><li><a href="../index.html#modelos">Modelos</a></li><li><a href="../calculadora/index.html">Calculadora de m²</a></li><li><a href="../projetos/index.html">Projetos</a></li><li><a href="../perguntas-frequentes/index.html">Dúvidas</a></li><li><a href="../politica-de-privacidade/index.html">Política de privacidade</a></li><li><a href="https://www.instagram.com/megagramas/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+    <div><h4>Navegar</h4><ul><li><a href="../index.html">Início</a></li><li><a href="../index.html#modelos">Modelos</a></li><li><a href="../calculadora/index.html">Calculadora de m²</a></li><li><a href="../projetos/index.html">Projetos</a></li><li><a href="../perguntas-frequentes/index.html">Dúvidas</a></li><li><a href="../politica-de-privacidade/index.html">Política de privacidade</a></li><li><button type="button" class="link-cookies" data-abrir-cookies>Preferências de cookies</button></li><li><a href="https://www.instagram.com/megagramas/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
   </div>
   <div class="wrap fim">
     <span>megagramas.com.br</span>
@@ -252,6 +264,13 @@
 <div class="toast" id="toast" hidden>
   <div class="t">Botão em modo demonstração — mensagem que será enviada</div>
   <div class="m" id="toast-msg"></div>
+</div>
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies do Google para medir os resultados dos nossos anúncios. Você pode aceitar ou recusar; o site funciona igual nos dois casos. <a href="../politica-de-privacidade/index.html#cookies">Saiba mais</a>.</p>
+  <div class="cookies-botoes">
+    <button type="button" class="btn btn-linha btn-pequeno" data-consentimento="nao">Recusar</button>
+    <button type="button" class="btn btn-zap btn-pequeno" data-consentimento="sim">Aceitar</button>
+  </div>
 </div>
 <script src="../assets/site.js"></script>
 </body>

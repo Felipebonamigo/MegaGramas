@@ -23,6 +23,11 @@ const PAGINAS = ['index.html', 'calculadora/index.html',
   'projetos/index.html', 'perguntas-frequentes/index.html',
   'politica-de-privacidade/index.html', '404.html'];
 
+// Única exceção à regra "sem recurso de terceiros": a tag do Google Ads,
+// instalada com o Modo de Consentimento. Nos testes ela é simulada (resposta
+// vazia), para que a verificação não dependa da rede nem do Google.
+const GOOGLE = /^https:\/\/([a-z0-9-]+\.)*(googletagmanager\.com|google\.com|googleadservices\.com|doubleclick\.net|google\.com\.br)\//;
+
 const falhas = [];
 const cacheLinks = new Map();
 
@@ -46,9 +51,10 @@ async function existe(url) {
       p.on('console', m => { if (m.type() === 'error') erros.push('console: ' + m.text()); });
       p.on('requestfailed', r => erros.push('requisição falhou: ' + r.url().replace(BASE, '')));
       const externos = [];
+      await p.route(GOOGLE, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
       p.on('request', r => {
         const u = r.url();
-        if (!u.startsWith(BASE) && !u.startsWith('data:') && !u.startsWith('about:')) externos.push(u);
+        if (!u.startsWith(BASE) && !u.startsWith('data:') && !u.startsWith('about:') && !GOOGLE.test(u)) externos.push(u);
       });
 
       const resp = await p.goto(`${BASE}/${rel}`, { waitUntil: 'networkidle' });
@@ -94,8 +100,33 @@ async function existe(url) {
     }
   }
 
+  // consentimento: começa negado, o aviso aparece, e aceitar atualiza para concedido
+  {
+    const c = await navegador.newPage();
+    await c.route(GOOGLE, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
+    await c.goto(`${BASE}/index.html`, { waitUntil: 'domcontentloaded' });
+    const ini = await c.evaluate(() => ({
+      dl: JSON.stringify(Array.from(window.dataLayer || []).map(a => Array.from(a))),
+      aviso: !document.getElementById('cookies').hidden }));
+    if (!ini.dl.includes('"consent","default",{"ad_storage":"denied"')) falhas.push('consentimento padrão não está negado: ' + ini.dl.slice(0, 200));
+    if (!ini.dl.includes('"config","AW-985096050"')) falhas.push('tag do Google Ads sem config AW-985096050');
+    if (!ini.aviso) falhas.push('aviso de cookies não apareceu na primeira visita');
+    await c.click('[data-consentimento="sim"]');
+    const dep = await c.evaluate(() => ({
+      dl: JSON.stringify(Array.from(window.dataLayer || []).map(a => Array.from(a))),
+      aviso: !document.getElementById('cookies').hidden, ls: localStorage.getItem('mg-consentimento') }));
+    if (!dep.dl.includes('"consent","update",{"ad_storage":"granted"') || dep.ls !== 'sim' || dep.aviso) falhas.push('aceitar não concedeu o consentimento');
+    await c.reload({ waitUntil: 'domcontentloaded' });
+    const vol = await c.evaluate(() => ({
+      dl: JSON.stringify(Array.from(window.dataLayer || []).map(a => Array.from(a))),
+      aviso: !document.getElementById('cookies').hidden }));
+    if (!vol.dl.includes('"consent","default",{"ad_storage":"granted"') || vol.aviso) falhas.push('a escolha não foi lembrada na volta');
+    await c.close();
+  }
+
   // a calculadora precisa continuar acertando os casos-limite
   const p = await navegador.newPage();
+  await p.route(GOOGLE, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
   await p.goto(`${BASE}/calculadora/index.html`, { waitUntil: 'domcontentloaded' });
   await p.waitForTimeout(250);
   // [largura, comprimento, compra recomendada, emendas]
@@ -156,6 +187,6 @@ async function existe(url) {
   }
   console.log(`✓ ${PAGINAS.length} páginas verificadas em tema claro e escuro: sem erro de JavaScript,`);
   console.log('  sem link quebrado, sem rolagem horizontal, sem recurso de terceiros,');
-  console.log('  JSON-LD e metadados presentes, WCAG 2.1 AA sem violações,');
+  console.log('  JSON-LD e metadados presentes, WCAG 2.1 AA sem violações, consentimento de cookies,');
   console.log(`  e a calculadora acerta os ${CASOS.length} casos-limite, os rolos e a cola.`);
 })();
