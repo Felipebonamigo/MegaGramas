@@ -243,9 +243,13 @@ descrição do fabricante, a pedido do cliente).
       simula a tag nos testes.
 - [ ] GA4 e Meta Pixel. No dia em que entrarem, a política de privacidade
       precisa ser atualizada de novo (hoje ela diz que não usamos nenhum dos dois).
-- [ ] Conversão do Google Ads no clique de cada botão de WhatsApp (falta o rótulo de conversão, que vem do painel do Google Ads) — cada botão
-      já envia uma mensagem diferente (`MENSAGENS` no script), então dá para
-      saber qual seção gerou o contato mesmo sem ferramenta de analytics.
+- [x] **Conversão "WhatsApp - Mega Gramas"** (`AW-985096050/wBZlCMui5cUdEPK-3dUD`,
+      cliques, 05/12/2026): disparada só no clique de um botão de WhatsApp, em
+      `abrirZap()` (`assets/site.js`), com os parâmetros `secao` e `pagina`, e
+      também empurrada no `dataLayer` como `whatsapp_clique`. Todo botão de
+      WhatsApp tem `data-secao`; o `verifica.js` reprova botão sem ela,
+      conversão no carregamento ou em outro clique. As mensagens do WhatsApp
+      são diferentes por seção, então o texto que chega também diz a origem.
 - [ ] Páginas por cidade, que é o que faz o site ranquear em busca local.
 
 ---

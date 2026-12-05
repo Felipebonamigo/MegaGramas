@@ -70,6 +70,7 @@ async function existe(url) {
         ld: [...document.querySelectorAll('script[type="application/ld+json"]')]
               .map(s => { try { return JSON.parse(s.textContent)['@type']; } catch (e) { return 'INVÁLIDO'; } }),
         hrefs: [...document.querySelectorAll('a[href]')].map(a => a.href),
+        zapSemSecao: [...document.querySelectorAll('[data-zap], #fab')].filter(b => !b.getAttribute('data-secao')).length,
       }));
 
       const p_ = (m) => falhas.push(`${rel} (${tema}): ${m}`);
@@ -79,6 +80,7 @@ async function existe(url) {
       if (info.desc.length < 50) p_('meta description ausente ou curta demais');
       if (!info.canonical) p_('sem canonical');
       if (info.overflow > 0) p_(`rolagem horizontal de ${info.overflow}px a 390px`);
+      if (info.zapSemSecao) p_(`${info.zapSemSecao} botão(ões) de WhatsApp sem data-secao`);
       if (info.ld.includes('INVÁLIDO')) p_('JSON-LD inválido');
       if (rel !== '404.html' && !info.ld.length) p_('sem JSON-LD');
       if (externos.length) p_('recurso de terceiros carregado: ' + [...new Set(externos)].join(', '));
@@ -121,6 +123,30 @@ async function existe(url) {
       dl: JSON.stringify(Array.from(window.dataLayer || []).map(a => Array.from(a))),
       aviso: !document.getElementById('cookies').hidden }));
     if (!vol.dl.includes('"consent","default",{"ad_storage":"granted"') || vol.aviso) falhas.push('a escolha não foi lembrada na volta');
+    await c.close();
+  }
+
+  // conversão do WhatsApp: nada no carregamento; cada botão dispara uma, com a seção
+  {
+    const c = await navegador.newPage();
+    await c.route(GOOGLE, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
+    await c.goto(`${BASE}/index.html`, { waitUntil: 'domcontentloaded' });
+    await c.evaluate(() => { window.open = () => null; });
+    const conv = () => c.evaluate(() => Array.from(window.dataLayer || [])
+      .map(a => Array.from(a)).filter(a => a[0] === 'event' && a[1] === 'conversion').map(a => a[2]));
+    if ((await conv()).length) falhas.push('conversão disparada no carregamento da página');
+    await c.click('.topo-insta', { modifiers: [] }).catch(() => {});
+    await c.click('[data-consentimento="nao"]').catch(() => {});
+    if ((await conv()).length) falhas.push('conversão disparada fora de um clique de WhatsApp');
+    const botoes = await c.$$eval('[data-zap], #fab', bs => bs.map(b => b.getAttribute('data-secao')));
+    for (const secao of botoes) {
+      const antes = (await conv()).length;
+      await c.evaluate(s => document.querySelector(`[data-secao="${s}"]`).click(), secao);
+      const lista = await conv();
+      const ult = lista[lista.length - 1];
+      if (lista.length !== antes + 1 || !ult || ult.send_to !== 'AW-985096050/wBZlCMui5cUdEPK-3dUD' || ult.secao !== secao)
+        falhas.push(`botão de WhatsApp "${secao}" não disparou a conversão com a seção`);
+    }
     await c.close();
   }
 
@@ -188,5 +214,6 @@ async function existe(url) {
   console.log(`✓ ${PAGINAS.length} páginas verificadas em tema claro e escuro: sem erro de JavaScript,`);
   console.log('  sem link quebrado, sem rolagem horizontal, sem recurso de terceiros,');
   console.log('  JSON-LD e metadados presentes, WCAG 2.1 AA sem violações, consentimento de cookies,');
+  console.log('  conversão do WhatsApp com a seção de origem em todos os botões,');
   console.log(`  e a calculadora acerta os ${CASOS.length} casos-limite, os rolos e a cola.`);
 })();
