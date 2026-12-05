@@ -88,7 +88,7 @@ def cabecalho(base, atual):
     <a class="marca" href="{base}index.html">{logo(base, '58px')}</a>
     <nav aria-label="Principal">{''.join(itens)}</nav>
     <a class="topo-insta" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram da Mega Gramas ({INSTAGRAM_USUARIO})">{icone('instagram')}<span>{INSTAGRAM_USUARIO}</span></a>
-    <a class="btn btn-zap" href="#" data-zap="topo" aria-label="Solicitar orçamento pelo WhatsApp">{ZAP_SVG}<span>Orçamentos</span></a>
+    <a class="btn btn-zap" href="#" data-zap="topo" data-secao="cabecalho" aria-label="Solicitar orçamento pelo WhatsApp">{ZAP_SVG}<span>Orçamentos</span></a>
   </div>
 </header>'''
 
@@ -134,7 +134,7 @@ TAG_GOOGLE = f'''<script>
 <script async src="https://www.googletagmanager.com/gtag/js?id={GOOGLE_ADS_ID}"></script>'''
 
 
-FAB_TOAST = f'''<button class="fab" id="fab" aria-label="Falar no WhatsApp">
+FAB_TOAST = f'''<button class="fab" id="fab" data-secao="botao-flutuante" aria-label="Falar no WhatsApp">
   <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{ZAP_SVG.split('>',1)[1].rsplit('</svg>',1)[0]}</svg>
 </button>
 <div class="toast" id="toast" hidden>
@@ -359,7 +359,7 @@ def faq_home(perguntas):
     col = lambda qs: '<div class="faq-coluna">' + ''.join(item(q) for q in qs) + '</div>'
     return (f'<div class="faq-grade">{col(perguntas[:meio])}{col(perguntas[meio:])}</div>'
             '<div class="faq-rodape"><span>Ainda ficou com alguma dúvida?</span>'
-            f'<a class="btn btn-zap" href="#" data-zap="orientacao">{ZAP_SVG}Converse com nossa equipe pelo WhatsApp</a>'
+            f'<a class="btn btn-zap" href="#" data-zap="orientacao" data-secao="duvidas-home">{ZAP_SVG}Converse com nossa equipe pelo WhatsApp</a>'
             f'<a class="btn btn-linha" href="{{{{BASE}}}}perguntas-frequentes/index.html">Ver todas as {len(PERGUNTAS)} perguntas</a></div>')
 
 
@@ -454,7 +454,7 @@ def gerar_calculadora():
       <div class="aviso" style="margin-top:22px"><strong>Uma observação sobre o sentido do fio.</strong> Todas as faixas precisam ser assentadas na mesma direção. Faixa invertida muda a forma como a luz bate na fibra e o trecho parece de outra cor, mesmo sendo o mesmo produto.</div>
     </div>
     <div class="cta-linha" style="margin-top:32px">
-      <a class="btn btn-zap" href="#" data-zap="calculadora">{ZAP_SVG}Quero ajuda para calcular meu orçamento</a>
+      <a class="btn btn-zap" href="#" data-zap="calculadora" data-secao="pagina-calculadora">{ZAP_SVG}Quero ajuda para calcular meu orçamento</a>
     </div>
   </div>
 </section>
@@ -504,7 +504,7 @@ def gerar_modelo(m):
         <p class="lead">{m['texto'][0]}</p>
         <p class="indic-grande">{m['indicacao']}</p>
         <div class="cta-linha">
-          <a class="btn btn-zap" href="#" data-zap="modelo" data-modelo="{m['nome']}">{ZAP_SVG}Pedir orçamento desta linha</a>
+          <a class="btn btn-zap" href="#" data-zap="modelo" data-secao="pagina-modelo" data-modelo="{m['nome']}">{ZAP_SVG}Pedir orçamento desta linha</a>
           <a class="btn btn-linha" href="{{{{BASE}}}}calculadora/index.html">Calcular metragem</a>
         </div>
       </div>
@@ -608,7 +608,7 @@ def gerar_projetos():
       <p class="lead">Mande as medidas e uma foto do espaço. A partir de
       R$ {PRECO_MINIMO} o m², com instalação em Porto Alegre e Região Metropolitana.</p></div>
     <div class="cta-linha">
-      <a class="btn btn-zap" href="#" data-zap="projeto">{ZAP_SVG}Consultar meu projeto</a>
+      <a class="btn btn-zap" href="#" data-zap="projeto" data-secao="pagina-projetos">{ZAP_SVG}Consultar meu projeto</a>
     </div>
   </div>
 </section>'''
@@ -639,7 +639,7 @@ def gerar_faq():
   <div class="wrap-s">{grupos}
     <div class="aviso">Não achou a sua? Mande a pergunta pelo WhatsApp — se for útil para mais gente, ela entra nesta página.</div>
     <div class="cta-linha" style="margin-top:28px">
-      <a class="btn btn-zap" href="#" data-zap="orientacao">{ZAP_SVG}Tirar uma dúvida pelo WhatsApp</a>
+      <a class="btn btn-zap" href="#" data-zap="orientacao" data-secao="pagina-duvidas">{ZAP_SVG}Tirar uma dúvida pelo WhatsApp</a>
     </div>
   </div>
 </section>'''
@@ -755,7 +755,7 @@ def gerar_404():
     <h1 style="margin-top:14px">Essa página não existe.</h1>
     <p class="lead">O endereço pode ter mudado ou o link estar incompleto. Abaixo estão os caminhos mais usados — ou fale direto com a equipe.</p>
     <div class="cta-linha">
-      <a class="btn btn-zap" href="#" data-zap="topo">{ZAP_SVG}Falar no WhatsApp</a>
+      <a class="btn btn-zap" href="#" data-zap="topo" data-secao="pagina-404">{ZAP_SVG}Falar no WhatsApp</a>
       <a class="btn btn-linha" href="/index.html">Voltar para o início</a>
     </div>
   </div>

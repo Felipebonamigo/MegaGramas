@@ -11,6 +11,9 @@ INSTAGRAM = "https://www.instagram.com/megagramas/"
 # cookies de publicidade. Se instalarem GA4 ou o Pixel da Meta, a política de
 # privacidade precisa ser atualizada no mesmo dia.
 GOOGLE_ADS_ID = "AW-985096050"
+# Conversão "WhatsApp - Mega Gramas" (cliques), criada pelo cliente em 05/12/2026
+# na mesma conta da Cama Elástica RS. Disparada só no clique de WhatsApp, em
+# assets/site.js; o rótulo também está lá.
 INSTAGRAM_USUARIO = "@megagramas"
 ANOS = 12
 

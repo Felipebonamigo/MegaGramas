@@ -3,6 +3,9 @@
 
   /* ===== configuração ===== */
   var WHATSAPP = "5551999694547";    /* 55 + DDD 51 + 99969-4547 */
+  /* Conversão do Google Ads "WhatsApp - Mega Gramas" (cliques). Só é enviada
+     no clique de um botão de WhatsApp, nunca no carregamento da página. */
+  var CONVERSAO_WHATSAPP = "AW-985096050/wBZlCMui5cUdEPK-3dUD";
   var SITE = "megagramas.com.br";
   var LARGURA_ROLO = 2;              /* metros — confirmado pelo cliente.
                                         Mudar isto muda todo o cálculo de faixas. */
@@ -225,7 +228,19 @@
     rodape: "Olá! Vim pelo site " + SITE + "."
   };
 
+  /* Seções que usavam a mesma mensagem de outra ganham a sua: assim o texto
+     que chega no WhatsApp também diz de onde veio o contato. */
+  var MENSAGENS_SECAO = {
+    "confianca": "Olá! Vi no site que vocês já atenderam mais de 500 clientes e quero um orçamento também.",
+    "duvidas-home": "Olá! Li as dúvidas frequentes no site e ainda tenho uma pergunta sobre grama sintética.",
+    "pagina-duvidas": "Olá! Não encontrei a minha dúvida na página de perguntas frequentes do site. Pode me ajudar?",
+    "pagina-projetos": "Olá! Vi os projetos realizados no site e quero consultar um projeto parecido.",
+    "pagina-404": "Olá! Vim pelo site " + SITE + " e não encontrei a página que procurava. Pode me ajudar?"
+  };
+
   function mensagem(origem, alvo){
+    var secao = alvo && alvo.getAttribute ? alvo.getAttribute("data-secao") : null;
+    if (secao && MENSAGENS_SECAO[secao]) return MENSAGENS_SECAO[secao];
     if (origem === "modelo" && alvo && alvo.getAttribute("data-modelo")){
       return "Olá! Vim pelo site " + SITE + " e gostaria de um orçamento da " +
         alvo.getAttribute("data-modelo") + ". Pode me orientar?";
@@ -254,8 +269,29 @@
     toastTimer = setTimeout(function(){ t.hidden = true; }, 7000);
   }
 
+  /* Conversão do Google Ads + seção de origem. O WhatsApp abre em outra aba
+     na mesma hora (abrir depois de uma resposta do Google faria o navegador
+     bloquear a janela); por isso a conversão vai como beacon, que é entregue
+     mesmo com a troca de foco, e não usa o redirecionamento do snippet. */
+  function registrarConversao(secao){
+    var pagina = location.pathname.replace(/index\.html$/, "") || "/";
+    try{
+      (window.dataLayer = window.dataLayer || []).push({event: "whatsapp_clique", secao: secao, pagina: pagina});
+      if (typeof window.gtag === "function"){
+        window.gtag("event", "conversion", {
+          send_to: CONVERSAO_WHATSAPP,
+          transport_type: "beacon",
+          secao: secao,
+          pagina: pagina
+        });
+      }
+    }catch(e){ /* medir nunca pode impedir o contato */ }
+  }
+
   function abrirZap(origem, alvo){
     var texto = mensagem(origem, alvo);
+    var secao = (alvo && alvo.getAttribute && alvo.getAttribute("data-secao")) || origem;
+    registrarConversao(secao);
     if (!WHATSAPP){
       mostrarToast(texto);
       return;
@@ -270,7 +306,7 @@
       abrirZap(alvo.getAttribute("data-zap"), alvo);
     }
   });
-  if (el("fab")) el("fab").addEventListener("click", function(){ abrirZap("rodape"); });
+  if (el("fab")) el("fab").addEventListener("click", function(){ abrirZap("rodape", el("fab")); });
 
   /* ===== eventos ===== */
   if (el("ent-largura")){
